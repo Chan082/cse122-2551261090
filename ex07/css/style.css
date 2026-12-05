@@ -1,0 +1,67 @@
+body {
+    padding: 30px 16px;
+    font-size: 15px;
+}
+.khung-km {
+    width: 860px;
+    max-width: 100%;
+    background-color: #FFFFFF;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
+header {
+    background-color: #C8102E;
+    color: #FFFFFF;
+    padding: 14px;
+    text-align: center;
+    font-weight: 700;
+    font-size: 24px;
+}
+.dai-phu {
+    background-color: #FBE3E8;
+    color: #C8102E;
+    font-weight: 700;
+    font-size: 16px;
+    padding: 7px;
+    text-align: center;
+}
+.bo-cuc {
+    display: grid;
+    grid-template-columns: 1fr 1px 1fr;
+    padding: 20px 24px;
+    gap: 20px;
+}
+.bo-cuc::before {
+    content: "";
+    background-color: #b4b4b44a;
+    grid-column: 2;
+    grid-row: 1;
+}
+.cot-trai {
+    grid-column: 3;
+    grid-row: 1;
+}
+.cot-phai {
+    grid-column: 1;
+    grid-row: 2;
+}
+.anh-noi {
+    float: right;
+    width: 200px;
+    height: auto;
+    margin: 0 0 10px 14px;
+}
+.muc {
+    color: #C8102E;
+    font-weight: 700;
+}
+.muc::before {
+    content:  "□ ";
+}
+ul {
+    list-style-type: disc;
+    padding-left: 16px;
+}
+li {
+    line-height: 1.5;
+    margin-bottom: 6px;
+}
