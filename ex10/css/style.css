@@ -1,0 +1,139 @@
+* {
+    box-sizing: border-box;
+}
+body {
+    margin: 0;
+    padding: 40px 16px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+    color: #1e293b;
+    background-color: #ffffff;
+}
+.the-form {
+    width: 660px;
+    max-width: 100%;
+    margin: 0 auto;
+    overflow: hidden;
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
+}
+header {
+    padding: 20px 26px;
+    color: #ffffff;
+    background-color: #0f766e;
+}
+header h1 {
+    margin: 0;
+    font-size: 22px;
+    line-height: 1.2;
+}
+header p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+}
+form {
+    padding: 20px 26px 26px;
+}
+.dong-2-cot {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+.nhom-o {
+    margin-bottom: 14px;
+}
+.nhom-o label {
+    display: block;
+    margin-bottom: 5px;
+    color: #334155;
+    font-size: 14px;
+    font-weight: 600;
+}
+.nhom-o input,
+.nhom-o select,
+.nhom-o textarea {
+    width: 100%;
+    padding: 8px 10px;
+    color: #111827;
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.4;
+}
+.nhom-o input::placeholder,
+.nhom-o textarea::placeholder {
+    color: #94a3b8;
+}
+.nhom-o input:focus,
+.nhom-o select:focus,
+.nhom-o textarea:focus {
+    border-color: #0f766e;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.15);
+}
+.nhom-o textarea {
+    min-height: 84px;
+    resize: vertical;
+}
+.hop-kiem {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 20px;
+    color: #334155;
+    font-size: 14px;
+}
+.hop-kiem input {
+    width: 15px;
+    height: 15px;
+    margin: 0;
+}
+.hop-kiem label {
+    margin: 0;
+}
+.hang-nut {
+    display: flex;
+    gap: 12px;
+}
+.hang-nut button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.nut-gui {
+    color: #ffffff;
+    background-color: #0f766e;
+}
+.nut-gui:hover {
+    background-color: #0d5f59;
+}
+.nut-nhap-lai {
+    color: #334155;
+    background-color: #e2e8f0;
+}
+.nut-nhap-lai:hover {
+    background-color: #cbd5e1;
+}
+@media (max-width: 640px) {
+    body {
+        padding: 20px 12px;
+    }
+    header {
+        padding: 18px 20px;
+    }
+    form {
+        padding: 18px 18px 22px;
+    }
+    .dong-2-cot {
+        grid-template-columns: 1fr;
+    }
+}
