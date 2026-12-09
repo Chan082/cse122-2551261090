@@ -1,43 +1,89 @@
-body {
-    color: #263238;
-    margin: 24px;
+:root {
+    --primary: #1565C0;
+    --accent: #C62828;
+    --text: #263238;
+    --white: #FFFFFF;
 }
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 24px;
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
 .bai-viet {
     max-width: 800px;
     margin: 0 auto;
+    overflow: hidden;
 }
+
 h1 {
-    color: #1565C0;
+    margin: 0 0 16px;
+    color: var(--primary);
     font-size: 26px;
-    text-transform: uppercase;
+    line-height: 1.3;
     text-align: center;
+    text-transform: uppercase;
 }
+
 h1 span {
     display: block;
 }
+
 h1 span:last-child {
     font-size: 0.7em;
 }
+
 .anh-banner {
     display: block;
     width: 100%;
+    height: auto;
     max-height: 280px;
-    object-fit: cover;
-    border-radius: 8px;
     margin: 16px 0;
+    border-radius: 8px;
+    object-fit: cover;
+    transition: transform 0.3s ease;
 }
+
+.anh-banner:hover {
+    transform: scale(1.02);
+}
+
 .thanh-tieu-de-phu {
-    background-color: #1565C0;
-    color: #FFFFFF;
-    text-align: right;
     padding: 8px 12px;
+    color: var(--white);
+    background-color: var(--primary);
     font-size: 15px;
+    text-align: right;
 }
-p::first-letter {
-    color: #C62828;
+
+.doan-mo-dau::first-letter {
     float: left;
-    line-height: 0.85;
     padding: 0.1rem 0.35rem 0 0;
+    color: var(--accent);
     font-size: 3rem;
     font-weight: bold;
+    line-height: 0.85;
+}
+
+@media (max-width: 600px) {
+    body {
+        margin: 12px;
+    }
+
+    h1 {
+        font-size: 20px;
+    }
+
+    .thanh-tieu-de-phu {
+        font-size: 13px;
+    }
+
+    .doan-mo-dau::first-letter {
+        font-size: 2rem;
+    }
 }
