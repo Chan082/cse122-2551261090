@@ -4,9 +4,10 @@
 
 Trang web hiển thị bài thơ **“Bốn mùa”** với ba khổ thơ, tiêu đề nổi bật và các đường kẻ phân cách. Giao diện được trình bày trong một khung thơ rộng khoảng **640px**, nền vàng nhạt, chữ xanh/đỏ theo bố cục của đề bài.
 
-- Tiêu đề in hoa, nền hồng nhạt, chữ đỏ đậm.
-- Các khổ thơ in nghiêng, xen kẽ màu xanh và đỏ.
-- Khung thơ có viền xám, bo góc nhẹ và căn giữa trang.
+- Trang nền trắng, khung thơ nền vàng nhạt, viền xám mảnh, căn giữa trang.
+- Tiêu đề in hoa, nền hồng phấn, chữ đỏ đậm, tạo thành dải băng ngang.
+- Ba khổ thơ in nghiêng, căn giữa; khổ 1 và khổ 3 màu xanh dương, khổ 2 màu đỏ.
+- Giữa các khổ thơ có đường kẻ ngang màu xanh dương.
 - Giao diện responsive trên máy tính bảng và điện thoại.
 
 ## Demo (Ảnh chụp giao diện)
@@ -49,9 +50,9 @@ ex01/
 
 ## Technical highlights (Điểm kỹ thuật)
 
-- Sử dụng HTML5 ngữ nghĩa: `main`, `article`, `header`, `footer`.
+- Sử dụng HTML5 ngữ nghĩa: `main`, `article`, `header`.
 - Dùng biến CSS trong `:root` với tên tiếng Anh:
-  `--bg-yellow-light`, `--border-gray`, `--text-red-dark`, `--bg-pink-light`, `--text-blue`.
+  `--page-bg`, `--frame-bg`, `--frame-border`, `--title-bg`, `--title-color`, `--text-blue`.
 - Áp dụng `box-sizing: border-box` để chiều rộng thực tế của khung thơ đúng khoảng **640px**.
 - Responsive bằng `@media (max-width: 700px)` và `@media (max-width: 480px)`.
 - Căn giữa an toàn bằng Flexbox kết hợp `margin: auto`, tránh bị cắt khi nội dung cao hơn màn hình.
@@ -61,9 +62,3 @@ ex01/
 - **MSSV**: 2551261090
 - **GitHub**: [@Chan082](https://github.com/Chan082)
 - **Môn học**: CSE122 - Lập trình Web
-- **Liên hệ**: tạo issue trên GitHub repository
-
-## Ghi chú
-
-- Bài tập thuộc môn **CSE122 - Lập trình Web**.
-- Hình ảnh `preview.png` chỉ dùng để minh họa giao diện trong README.

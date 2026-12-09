@@ -1,8 +1,9 @@
 :root {
-    --bg-yellow-light: #FFFDE7;
-    --border-gray: #9E9E9E;
-    --text-red-dark: #D40000;
-    --bg-pink-light: #FFD9E6;
+    --page-bg: #FFFFFF;
+    --frame-bg: #FFFDE7;
+    --frame-border: #9E9E9E;
+    --title-bg: #FFD9E6;
+    --title-color: #D40000;
     --text-blue: #0033CC;
 }
 
@@ -12,13 +13,13 @@
 
 body {
     margin: 0;
-    background-color: #FFFDF0;
+    background-color: var(--page-bg);
     font-family: Arial, Helvetica, sans-serif;
 }
 
 .trang-tho {
     min-height: 100vh;
-    padding: 24px 16px;
+    padding: 20px 16px;
     display: flex;
     justify-content: center;
     align-items: flex-start;
@@ -28,25 +29,25 @@ body {
     width: 640px;
     max-width: 100%;
     margin: auto;
-    padding: 24px;
-    background-color: var(--bg-yellow-light);
-    border: 1px solid var(--border-gray);
+    padding: 20px;
+    background-color: var(--frame-bg);
+    border: 1px solid var(--frame-border);
     text-align: center;
 }
 
 h1 {
     margin: 0 0 20px;
     padding: 6px 0;
-    color: var(--text-red-dark);
-    background-color: var(--bg-pink-light);
-    font-size: 26px;
+    color: var(--title-color);
+    background-color: var(--title-bg);
+    font-size: 27px;
     font-weight: bold;
-    line-height: 1.3;
-    text-align: center;
+    line-height: 1;
     text-transform: uppercase;
 }
 
 p {
+    margin: 0;
     font-style: italic;
     line-height: 1.7;
 }
@@ -56,32 +57,24 @@ p {
 }
 
 .kho-do {
-    color: var(--text-red-dark);
+    color: var(--title-color);
 }
 
 hr {
     width: 55%;
+    margin: 16px auto;
     border: none;
     border-top: 1px solid var(--text-blue);
 }
 
-.chan-tho {
-    margin-top: 22px;
-    padding-top: 10px;
-    color: var(--text-blue);
-    border-top: 1px solid var(--text-blue);
-    font-size: 12px;
-    font-style: normal;
-}
-
 @media (max-width: 700px) {
     .trang-tho {
-        padding: 14px 10px;
+        padding: 12px 10px;
     }
 
     .khung-tho {
         width: 100%;
-        padding: 18px;
+        padding: 16px;
     }
 
     h1 {
@@ -94,16 +87,12 @@ hr {
 }
 
 @media (max-width: 480px) {
-    .trang-tho {
-        padding: 10px 8px;
-    }
-
     .khung-tho {
-        padding: 14px;
+        padding: 12px;
     }
 
     h1 {
-        font-size: 19px;
+        font-size: 20px;
     }
 
     p {
