@@ -1,0 +1,181 @@
+:root {
+    --red: #C62828;
+    --blue: #1565C0;
+    --text: #333333;
+    --page-bg: #DCE9F7;
+    --card-bg: rgba(255, 255, 255, 0.94);
+    --white: #FFFFFF;
+    --line: #CCCCCC;
+    --input-border: #B8C0C8;
+    --button-bg: #546E7A;
+    --button-hover: #455A64;
+    --button-active: #37474F;
+    --focus: rgba(21, 101, 192, 0.18);
+    --shadow: rgba(21, 101, 192, 0.18);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 24px 16px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    color: var(--text);
+    background-color: var(--page-bg);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.khung-bai {
+    width: 420px;
+    max-width: 100%;
+    margin: auto;
+    padding: 24px;
+    background-color: var(--card-bg);
+    border-radius: 10px;
+    box-shadow: 0 12px 32px var(--shadow);
+}
+
+.lich {
+    padding: 10px 0 12px;
+    background-color: var(--white);
+    border: 1px solid var(--line);
+    text-align: center;
+}
+
+.lich .nam {
+    color: var(--red);
+    font-size: 14px;
+    line-height: 1.2;
+    letter-spacing: 1px;
+}
+
+.lich .thang {
+    margin-top: 2px;
+    color: var(--blue);
+    font-size: 18px;
+    line-height: 1.3;
+}
+
+.lich .ngay {
+    color: var(--red);
+    font-size: 52px;
+    font-weight: bold;
+    line-height: 1;
+}
+
+.lich .thu {
+    margin-top: 4px;
+    color: var(--blue);
+    font-size: 18px;
+    line-height: 1.3;
+}
+
+.chao {
+    margin: 16px 0;
+    color: var(--red);
+    font-size: 17px;
+    font-style: italic;
+    text-align: center;
+}
+
+.bieu-mau {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 12px;
+    background-color: var(--white);
+    border: 2px solid var(--blue);
+    border-radius: 5px;
+}
+
+.bieu-mau label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    color: var(--text);
+    font-size: 13px;
+}
+
+.bieu-mau input {
+    width: 54px;
+    padding: 5px 4px;
+    color: #222222;
+    background-color: var(--white);
+    border: 1px solid var(--input-border);
+    border-radius: 3px;
+    font-family: inherit;
+    font-size: 14px;
+    text-align: center;
+}
+
+.bieu-mau input:focus {
+    border-color: var(--blue);
+    outline: none;
+    box-shadow: 0 0 0 2px var(--focus);
+}
+
+.bieu-mau label[for="nam"] input {
+    width: 68px;
+}
+
+.bieu-mau button {
+    align-self: flex-end;
+    padding: 7px 16px;
+    color: var(--white);
+    background-color: var(--button-bg);
+    border: none;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.bieu-mau button:hover {
+    background-color: var(--button-hover);
+    transform: translateY(-1px);
+}
+
+.bieu-mau button:active {
+    background-color: var(--button-active);
+    transform: none;
+}
+
+.loi {
+    margin: 12px 0 0;
+    color: var(--red);
+    font-size: 13px;
+    text-align: center;
+}
+
+.loi[hidden] {
+    display: none;
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 18px 14px;
+    }
+
+    .khung-bai {
+        padding: 18px;
+    }
+
+    .bieu-mau {
+        flex-wrap: wrap;
+    }
+
+    .bieu-mau button {
+        flex: 1 0 100%;
+        align-self: stretch;
+    }
+}
