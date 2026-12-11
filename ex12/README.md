@@ -30,7 +30,7 @@ Cấu trúc nộp bài chỉ gồm `index.html`, `css/style.css`, `js/script.js`
 - `Intl.DateTimeFormat("vi-VN", { weekday: "long" })` để lấy thứ trong tuần chính xác.
 - `new Date().getHours()` và `setInterval` để đổi lời chào sáng/chiều/tối theo giờ máy.
 - `event.preventDefault()` trong sự kiện `submit` để cập nhật lịch mà không tải lại trang.
-- Phông chữ theo mẫu: `Georgia, "Times New Roman", serif`; ký tự tiếng Việt Georgia thiếu sẽ tự chuyển sang Times New Roman.
+- Phông chữ: `Cambria, "Times New Roman", serif`. Cambria có đủ dấu tiếng Việt nên cả trang dùng một phông thống nhất, không còn hiện tượng mỗi chữ một kiểu do thiếu glyph.
 - Bố cục theo đặc tả: khung ngoài rộng `420px`, nền trắng `#FFFFFF`, bo góc `10px`, đổ bóng xám mềm (không viền ngoài); tờ lịch viền `1px solid #ccc`, bo góc `8px`, nền trắng.
 - Màu và cỡ chữ đúng đề: Năm `14px` đỏ `#C62828`; Tháng `18px` xanh `#1565C0`; Số ngày `52px` đậm đỏ `#C62828`; Thứ `18px` xanh `#1565C0`; lời chào `17px` in nghiêng đỏ.
 - Biểu mẫu viền `2px solid #1565C0`, bo góc `8px`, `display: flex`, `gap: 10px`, căn giữa.
