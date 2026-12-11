@@ -1,18 +1,17 @@
 :root {
     --red: #C62828;
     --blue: #1565C0;
+    --blue-dark: #0D47A1;
+    --blue-darker: #0A3D91;
     --text: #333333;
     --muted: #64748B;
-    --page-bg: #DCE9F7;
-    --card-bg: rgba(255, 255, 255, 0.94);
-    --white: #FFFFFF;
+    --page-bg: #FFFFFF;
+    --card-bg: #FFFFFF;
+    --sheet-bg: #FFFFFF;
     --line: #CCCCCC;
     --input-border: #B8C0C8;
-    --button-bg: #546E7A;
-    --button-hover: #455A64;
-    --button-active: #37474F;
-    --focus: rgba(21, 101, 192, 0.18);
-    --shadow: rgba(21, 101, 192, 0.18);
+    --focus-ring: rgba(21, 101, 192, 0.24);
+    --shadow: rgba(0, 0, 0, 0.14);
 }
 
 * {
@@ -27,8 +26,9 @@ body {
     flex-direction: column;
     align-items: center;
     color: var(--text);
+    /* Nen trang trang tron, khong dung anh hay hoa tiet. */
     background-color: var(--page-bg);
-    font-family: Arial, Helvetica, sans-serif;
+    font-family: Georgia, "Times New Roman", serif;
     font-size: 14px;
     line-height: 1.4;
 }
@@ -46,6 +46,7 @@ body {
     line-height: 1.3;
 }
 
+/* Khung ngoai: rong 420px, nen trang, bo goc 10px, do bong mem mau xam. */
 .calendar-card {
     width: 420px;
     max-width: calc(100% - 32px);
@@ -53,44 +54,47 @@ body {
     padding: 24px;
     background-color: var(--card-bg);
     border-radius: 10px;
-    box-shadow: 0 12px 32px var(--shadow);
+    box-shadow: 0 4px 18px var(--shadow);
 }
 
-.calendar {
-    padding: 10px 0 12px;
-    background-color: var(--white);
+/* To lich: vien 1px mau xam, bo goc nhe, 4 dong thong tin can giua. */
+.calendar-sheet {
+    padding: 12px 0 14px;
+    background-color: var(--sheet-bg);
     border: 1px solid var(--line);
+    border-radius: 8px;
     text-align: center;
 }
 
-.calendar .year {
+.calendar-sheet .year {
     color: var(--red);
     font-size: 14px;
     line-height: 1.2;
     letter-spacing: 1px;
 }
 
-.calendar .month {
+.calendar-sheet .month {
     margin-top: 2px;
     color: var(--blue);
     font-size: 18px;
     line-height: 1.3;
 }
 
-.calendar .day {
+.calendar-sheet .day {
     color: var(--red);
     font-size: 52px;
     font-weight: bold;
     line-height: 1;
 }
 
-.calendar .weekday {
+.calendar-sheet .weekday {
     margin-top: 4px;
     color: var(--blue);
     font-size: 18px;
     line-height: 1.3;
 }
 
+/* Loi chao in nghieng, mau do, tu doi theo gio. */
 .greeting {
     margin: 16px 0;
     color: var(--red);
@@ -99,15 +103,16 @@ body {
     text-align: center;
 }
 
+/* Bieu mau tra cuu: vien xanh 2px, bo goc 8px, cac o nam tren mot hang. */
 .calendar-form {
     display: flex;
     gap: 10px;
     align-items: center;
     justify-content: center;
-    padding: 10px 12px;
-    background-color: var(--white);
+    padding: 12px;
+    background-color: var(--sheet-bg);
     border: 2px solid var(--blue);
-    border-radius: 5px;
+    border-radius: 8px;
 }
 
 .calendar-form label {
@@ -119,12 +124,12 @@ body {
 }
 
 .calendar-form input {
-    width: 54px;
-    padding: 5px 4px;
+    width: 56px;
+    padding: 6px 4px;
     color: #222222;
-    background-color: var(--white);
+    background-color: var(--sheet-bg);
     border: 1px solid var(--input-border);
-    border-radius: 3px;
+    border-radius: 4px;
     font-family: inherit;
     font-size: 14px;
     text-align: center;
@@ -133,20 +138,20 @@ body {
 .calendar-form input:focus {
     border-color: var(--blue);
     outline: none;
-    box-shadow: 0 0 0 2px var(--focus);
+    box-shadow: 0 0 0 3px var(--focus-ring);
 }
 
 .calendar-form label[for="year"] input {
-    width: 68px;
+    width: 72px;
 }
 
 .calendar-form button {
     align-self: flex-end;
-    padding: 7px 16px;
-    color: var(--white);
-    background-color: var(--button-bg);
+    padding: 8px 18px;
+    color: #FFFFFF;
+    background-color: var(--blue);
     border: none;
-    border-radius: 4px;
+    border-radius: 6px;
     font-family: inherit;
     font-size: 14px;
     font-weight: bold;
@@ -155,13 +160,18 @@ body {
 }
 
 .calendar-form button:hover {
-    background-color: var(--button-hover);
+    background-color: var(--blue-dark);
     transform: translateY(-1px);
 }
 
 .calendar-form button:active {
-    background-color: var(--button-active);
+    background-color: var(--blue-darker);
     transform: none;
+}
+
+.calendar-form button:focus-visible {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 2px;
 }
 
 .form-error {
