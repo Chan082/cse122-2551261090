@@ -1,0 +1,128 @@
+:root {
+    --than-may: #111827;
+    --man-hinh: #0C2C22;
+    --xanh-sang: #4ADE80;
+    --xanh-nhat: #86EFAC;
+    --phim-so: #25313F;
+    --phim-toan-tu: #0D6EFD;
+    --phim-xoa: #DC2626;
+    --phim-bang: #16A34A;
+    --chu-phim: #E5E7EB;
+    --trang: #FFFFFF;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 40px 16px;
+    background-color: #E5E7EB;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.may-tinh {
+    width: 320px;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 18px;
+    background-color: var(--than-may);
+    border-radius: 16px;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+}
+
+.man-hinh {
+    min-height: 96px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+    background-color: var(--man-hinh);
+    border-radius: 10px;
+    font-family: Consolas, "Courier New", monospace;
+    text-align: right;
+}
+
+.phep-tinh {
+    min-height: 22px;
+    color: var(--xanh-nhat);
+    font-size: 18px;
+    overflow-wrap: anywhere;
+}
+
+.ket-qua {
+    color: var(--xanh-sang);
+    font-size: 34px;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+.ban-phim {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.nut {
+    height: 58px;
+    border: none;
+    border-radius: 8px;
+    background-color: var(--phim-so);
+    color: var(--chu-phim);
+    font-size: 20px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: filter 0.15s ease, transform 0.1s ease;
+}
+
+.nut:hover {
+    filter: brightness(1.2);
+}
+
+.nut:active {
+    transform: scale(0.96);
+}
+
+.nut-toan-tu {
+    background-color: var(--phim-toan-tu);
+    color: var(--trang);
+}
+
+.nut-xoa {
+    background-color: var(--phim-xoa);
+    color: var(--trang);
+}
+
+.nut-bang {
+    background-color: var(--phim-bang);
+    color: var(--trang);
+}
+
+.nut-khong {
+    grid-column: span 2;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 24px 12px;
+    }
+
+    .may-tinh {
+        width: 100%;
+        max-width: 320px;
+        padding: 14px;
+    }
+
+    .nut {
+        height: 52px;
+        font-size: 18px;
+    }
+
+    .ket-qua {
+        font-size: 28px;
+    }
+}
