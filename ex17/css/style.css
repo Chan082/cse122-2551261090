@@ -1,0 +1,155 @@
+:root {
+    --cam-dam: #C2410C;
+    --cam-vien: #FED7AA;
+    --nen-trang: #FFF7ED;
+    --xanh-la: #16A34A;
+    --do: #DC2626;
+    --do-nhat: #FEF2F2;
+    --chu: #374151;
+    --chu-mo: #6B7280;
+    --trang: #FFFFFF;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 40px 16px;
+    background-color: var(--nen-trang);
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--chu);
+}
+
+.the-form {
+    width: 560px;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 28px;
+    background-color: var(--trang);
+    border: 1px solid var(--cam-vien);
+    border-radius: 12px;
+}
+
+.the-form h1 {
+    margin: 0 0 6px;
+    color: var(--cam-dam);
+    font-size: 24px;
+    text-align: center;
+}
+
+.mo-ta {
+    margin: 0 0 10px;
+    color: var(--chu-mo);
+    font-size: 13px;
+    text-align: center;
+}
+
+.nhom {
+    margin-top: 14px;
+}
+
+.nhom label {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--chu);
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.nhom input {
+    display: block;
+    width: 100%;
+    padding: 10px 12px;
+    border: 2px solid #D1D5DB;
+    border-radius: 8px;
+    background-color: var(--trang);
+    color: var(--chu);
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.nhom input:focus {
+    border-color: var(--cam-dam);
+}
+
+/* Trạng thái không hợp lệ */
+.nhom input.loi {
+    border-color: var(--do);
+    background-color: var(--do-nhat);
+    color: var(--do);
+}
+
+/* Trạng thái hợp lệ */
+.nhom input.ok {
+    border-color: var(--xanh-la);
+    background-color: var(--trang);
+    color: var(--chu);
+}
+
+.tb {
+    display: none;
+    margin-top: 6px;
+    font-size: 13px;
+}
+
+.tb.loi {
+    display: block;
+    color: var(--do);
+}
+
+.tb.ok {
+    display: block;
+    color: var(--xanh-la);
+}
+
+.nut-dang-ky {
+    display: block;
+    width: 100%;
+    margin-top: 20px;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background-color: var(--cam-dam);
+    color: var(--trang);
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: filter 0.2s ease;
+}
+
+.nut-dang-ky:hover {
+    filter: brightness(1.1);
+}
+
+.thanh-cong {
+    display: none;
+    margin: 12px 0 0;
+    color: var(--xanh-la);
+    font-size: 14px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.thanh-cong.hien {
+    display: block;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 24px 12px;
+    }
+
+    .the-form {
+        padding: 20px;
+    }
+
+    .the-form h1 {
+        font-size: 20px;
+    }
+}
