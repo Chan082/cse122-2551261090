@@ -2,6 +2,7 @@
     --red: #C62828;
     --blue: #1565C0;
     --text: #333333;
+    --muted: #64748B;
     --page-bg: #DCE9F7;
     --card-bg: rgba(255, 255, 255, 0.94);
     --white: #FFFFFF;
@@ -19,12 +20,12 @@
 }
 
 body {
-    margin: 0;
     min-height: 100vh;
-    padding: 24px 16px;
+    margin: 0;
+    padding: 0;
     display: flex;
-    justify-content: center;
-    align-items: flex-start;
+    flex-direction: column;
+    align-items: center;
     color: var(--text);
     background-color: var(--page-bg);
     font-family: Arial, Helvetica, sans-serif;
@@ -32,10 +33,23 @@ body {
     line-height: 1.4;
 }
 
+.page-header {
+    width: 100%;
+    padding: 18px 16px 0;
+    text-align: center;
+}
+
+.page-header h1 {
+    margin: 0;
+    color: var(--blue);
+    font-size: 20px;
+    line-height: 1.3;
+}
+
 .calendar-card {
     width: 420px;
-    max-width: 100%;
-    margin: auto;
+    max-width: calc(100% - 32px);
+    margin: 16px auto 0;
     padding: 24px;
     background-color: var(--card-bg);
     border-radius: 10px;
@@ -161,9 +175,18 @@ body {
     display: none;
 }
 
+.page-footer {
+    width: 100%;
+    margin-top: 4px;
+    padding: 20px 16px;
+    color: var(--muted);
+    font-size: 12px;
+    text-align: center;
+}
+
 @media (max-width: 480px) {
-    body {
-        padding: 18px 14px;
+    .page-header h1 {
+        font-size: 17px;
     }
 
     .calendar-card {
