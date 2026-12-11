@@ -2,11 +2,11 @@
 
 ## Description (Mô tả)
 
-Ứng dụng hiển thị năm, tháng, ngày và thứ trong tuần. Người dùng nhập Ngày, Tháng, Năm rồi bấm **In lịch** để cập nhật kết quả ngay mà không tải lại trang. Trang còn hiển thị lời chào theo giờ hiện tại và báo lỗi khi ngày không hợp lệ.
+Trang mô phỏng một tờ lịch bloc kết hợp biểu mẫu tra cứu. Tờ lịch hiển thị 4 dòng căn giữa: Năm, Tháng, Số ngày và Thứ trong tuần. Bên dưới là dòng chào tự đổi theo giờ thực tế của máy tính và biểu mẫu gồm 3 ô Ngày, Tháng, Năm cùng nút **In lịch**. Bấm nút, tờ lịch cập nhật ngay mà không tải lại trang.
 
 ## Demo (Ảnh chụp giao diện)
 
-![Giao diện Bài 12](preview.png)
+![Giao diện Bài 12 - Ứng dụng In lịch theo Ngày - Tháng - Năm](preview.png)
 
 ## Structure (Cấu trúc)
 
@@ -21,18 +21,38 @@ ex12/
 └── README.md
 ```
 
+Cấu trúc nộp bài chỉ gồm `index.html`, `css/style.css`, `js/script.js` nên bài không dùng thư mục `images`. Nền ngoài khung là màu trắng trơn (`#FFFFFF`) thay cho ảnh lặp `Nen.gif` trong đề.
+
 ## Techniques (Kỹ thuật chính)
 
-- JavaScript thuần thao tác DOM, bắt sự kiện `submit` của form.
-- `Date` và `Intl.DateTimeFormat("vi-VN")` để tính thứ trong tuần.
-- Kiểm tra dữ liệu: ngày 1–31, tháng 1–12, năm 1900–2100, chặn ngày không tồn tại.
-- Lời chào tự đổi theo giờ: sáng, chiều, tối.
-- `header` và `footer` là con trực tiếp của `body`, tách khỏi nội dung chính.
-- Giao diện responsive bằng Flexbox và `@media`; class/ID đặt tên tiếng Anh.
+- `new Date(year, monthIndex, day)` để dựng ngày từ dữ liệu nhập; tháng phải trừ 1.
+- Kiểm tra ngày có thật bằng cách so lại `getFullYear()`, `getMonth()`, `getDate()`; chặn ngày không tồn tại như 31/2.
+- `Intl.DateTimeFormat("vi-VN", { weekday: "long" })` để lấy thứ trong tuần chính xác.
+- `new Date().getHours()` và `setInterval` để đổi lời chào sáng/chiều/tối theo giờ máy.
+- `event.preventDefault()` trong sự kiện `submit` để cập nhật lịch mà không tải lại trang.
+- Phông chữ theo mẫu: `Georgia, "Times New Roman", serif`; ký tự tiếng Việt Georgia thiếu sẽ tự chuyển sang Times New Roman.
+- Bố cục theo đặc tả: khung ngoài rộng `420px`, nền trắng `#FFFFFF`, bo góc `10px`, đổ bóng xám mềm (không viền ngoài); tờ lịch viền `1px solid #ccc`, bo góc `8px`, nền trắng.
+- Màu và cỡ chữ đúng đề: Năm `14px` đỏ `#C62828`; Tháng `18px` xanh `#1565C0`; Số ngày `52px` đậm đỏ `#C62828`; Thứ `18px` xanh `#1565C0`; lời chào `17px` in nghiêng đỏ.
+- Biểu mẫu viền `2px solid #1565C0`, bo góc `8px`, `display: flex`, `gap: 10px`, căn giữa.
+- Nền trang và khung chính đều trắng trơn `#FFFFFF`; khung chính chỉ đổ bóng xám mềm, không viền; tờ lịch có viền xám mỏng `1px solid #ccc`.
+- Responsive bằng `@media`; class/ID đặt tên tiếng Anh, `header` và `footer` là con trực tiếp của `body`.
+- Hỗ trợ trình đọc màn hình: tờ lịch có `aria-live`, lỗi có `role="alert"`, các ô nhập đều có `label`.
+
+## Đối chiếu với đề bài
+
+Theo góp ý của giảng viên, class/ID được đặt tên tiếng Anh nhưng giữ đúng vai trò và cấu trúc của đề:
+
+| Đề bài | Trong bài |
+| --- | --- |
+| `.khung-bai` | `.calendar-card` (thẻ `<main>`) |
+| `div.tolich#ketqua` | `.calendar-sheet#calendar` |
+| `.nam`, `.thang`, `.ngay`, `.thu` | `.year`, `.month`, `.day`, `.weekday` |
+| `p.chao#loi-chao` | `p.greeting#greeting` |
+| `form#formlich` | `form.calendar-form#calendar-form` |
 
 ## Usage (Cách chạy)
 
-Mở file `index.html` bằng trình duyệt hiện đại, nhập ngày/tháng/năm và bấm **In lịch**. Không cần cài thêm thư viện.
+Mở file `index.html` bằng trình duyệt hiện đại, nhập Ngày/Tháng/Năm rồi bấm **In lịch**. Không cần cài thêm thư viện.
 
 ## Author / Contact (Tác giả / Liên hệ)
 
