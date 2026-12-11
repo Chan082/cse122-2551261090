@@ -7,39 +7,47 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <main class="trang">
-        <form class="the-form" id="formDangKy" novalidate>
-            <h1>Đăng ký tài khoản</h1>
-            <p class="mo-ta">Dữ liệu được kiểm tra bằng JavaScript trước khi gửi.</p>
+    <header class="page-header">
+        <h1>Bài 17 - Kiểm tra dữ liệu biểu mẫu</h1>
+    </header>
 
-            <div class="nhom">
-                <label for="hoTen">Họ và tên</label>
-                <input type="text" id="hoTen" name="hoTen" placeholder="Nguyễn Văn An" autocomplete="name">
-                <div class="tb" id="tbHoTen"></div>
+    <main class="main-content">
+        <form class="signup-form" id="signup-form" novalidate>
+            <h2>Đăng ký tài khoản</h2>
+            <p class="form-description">Dữ liệu được kiểm tra bằng JavaScript trước khi gửi.</p>
+
+            <div class="field">
+                <label for="full-name">Họ và tên</label>
+                <input type="text" id="full-name" name="fullName" placeholder="Nguyễn Văn An" autocomplete="name" aria-describedby="full-name-message">
+                <div class="field-message" id="full-name-message" aria-live="polite"></div>
             </div>
 
-            <div class="nhom">
+            <div class="field">
                 <label for="email">Email</label>
-                <input type="email" id="email" name="email" placeholder="an.nv@tlu.edu.vn" autocomplete="email">
-                <div class="tb" id="tbEmail"></div>
+                <input type="email" id="email" name="email" placeholder="an.nv@tlu.edu.vn" autocomplete="email" aria-describedby="email-message">
+                <div class="field-message" id="email-message" aria-live="polite"></div>
             </div>
 
-            <div class="nhom">
-                <label for="matKhau">Mật khẩu</label>
-                <input type="password" id="matKhau" name="matKhau" placeholder="Tối thiểu 6 ký tự" autocomplete="new-password">
-                <div class="tb" id="tbMatKhau"></div>
+            <div class="field">
+                <label for="password">Mật khẩu</label>
+                <input type="password" id="password" name="password" placeholder="Tối thiểu 6 ký tự" autocomplete="new-password" aria-describedby="password-message">
+                <div class="field-message" id="password-message" aria-live="polite"></div>
             </div>
 
-            <div class="nhom">
-                <label for="xacNhan">Xác nhận mật khẩu</label>
-                <input type="password" id="xacNhan" name="xacNhan" placeholder="Nhập lại mật khẩu" autocomplete="new-password">
-                <div class="tb" id="tbXacNhan"></div>
+            <div class="field">
+                <label for="confirm-password">Xác nhận mật khẩu</label>
+                <input type="password" id="confirm-password" name="confirmPassword" placeholder="Nhập lại mật khẩu" autocomplete="new-password" aria-describedby="confirm-password-message">
+                <div class="field-message" id="confirm-password-message" aria-live="polite"></div>
             </div>
 
-            <button type="submit" class="nut-dang-ky">Đăng ký</button>
-            <p class="thanh-cong" id="thanhCong"></p>
+            <button type="submit" class="submit-button">Đăng ký</button>
+            <p class="success-message" id="success-message" role="status" aria-live="polite"></p>
         </form>
     </main>
+
+    <footer class="page-footer">
+        Đặng Phương Trang · MSSV 2551261090 · 2026
+    </footer>
 
     <script src="js/script.js"></script>
 </body>
