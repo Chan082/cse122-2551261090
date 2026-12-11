@@ -1,17 +1,17 @@
 (function () {
     "use strict";
 
-    var oNam = document.getElementById("nam-hien-thi");
-    var oThang = document.getElementById("thang-hien-thi");
-    var oNgay = document.getElementById("ngay-hien-thi");
-    var oThu = document.getElementById("thu-hien-thi");
-    var oChao = document.getElementById("loi-chao");
-    var oLoi = document.getElementById("loi");
+    var oNam = document.getElementById("year-display");
+    var oThang = document.getElementById("month-display");
+    var oNgay = document.getElementById("day-display");
+    var oThu = document.getElementById("weekday-display");
+    var oChao = document.getElementById("greeting");
+    var oLoi = document.getElementById("form-error");
 
-    var form = document.getElementById("form-lich");
-    var inputNgay = document.getElementById("ngay");
-    var inputThang = document.getElementById("thang");
-    var inputNam = document.getElementById("nam");
+    var form = document.getElementById("calendar-form");
+    var inputNgay = document.getElementById("day");
+    var inputThang = document.getElementById("month");
+    var inputNam = document.getElementById("year");
 
     // Lời chào thay đổi theo giờ thực tế của máy tính.
     function capNhatLoiChao() {
