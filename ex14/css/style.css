@@ -1,10 +1,11 @@
 :root {
-    --xanh-la: #2E7D32;
-    --xanh-dam: #1B5E20;
-    --vang: #FFEB3B;
-    --vien: #E6E6DF;
-    --chu: #374151;
-    --trang: #FFFFFF;
+    --green: #2E7D32;
+    --green-dark: #1B5E20;
+    --yellow: #FFEB3B;
+    --border: #E6E6DF;
+    --text: #374151;
+    --muted: #6B7280;
+    --white: #FFFFFF;
 }
 
 * {
@@ -13,98 +14,114 @@
 
 body {
     margin: 0;
-    background-color: var(--trang);
-    color: var(--chu);
+    background-color: var(--white);
+    color: var(--text);
     font-family: Arial, Helvetica, sans-serif;
 }
 
-.tieu-de {
+.page-header {
     padding: 18px 24px;
-    background-color: var(--xanh-la);
+    background-color: var(--green);
     text-align: center;
 }
 
-.tieu-de h1 {
+.page-header h1 {
     margin: 0;
-    color: var(--vang);
+    color: var(--yellow);
     font-size: 26px;
     letter-spacing: 1px;
     text-transform: uppercase;
 }
 
-.noi-dung {
+.content {
     max-width: 1120px;
     margin: 0 auto;
 }
 
-.dan-nhap {
+.intro {
     margin: 0;
     padding: 14px 24px;
-    color: var(--xanh-dam);
-    border-bottom: 1px solid var(--vien);
+    color: var(--green-dark);
+    border-bottom: 1px solid var(--border);
     font-size: 15px;
     font-style: italic;
 }
 
-.luoi-ky-quan {
+.wonders-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 18px;
     padding: 20px 24px;
 }
 
-.ky-quan {
+.wonder {
     overflow: hidden;
-    background-color: var(--trang);
-    border: 1px solid var(--vien);
-    border-bottom: 3px solid var(--xanh-la);
+    background-color: var(--white);
+    border: 1px solid var(--border);
+    border-bottom: 3px solid var(--green);
     border-radius: 8px;
 }
 
-.ky-quan img {
+.wonder-figure {
+    margin: 0;
+}
+
+.wonder-figure img {
     display: block;
     width: 100%;
     height: 150px;
     object-fit: cover;
 }
 
-.thong-tin {
+figure:focus-within {
+    outline: 2px solid #38bdf8;
+    outline-offset: -2px;
+}
+
+.wonder-info {
     padding: 12px 14px 16px;
 }
 
-.thong-tin h2 {
+.wonder-info h2 {
     margin: 0 0 6px;
-    color: var(--xanh-la);
+    color: var(--green);
     font-size: 17px;
 }
 
-.thong-tin p {
+.wonder-info p {
     margin: 0;
     font-size: 14px;
     line-height: 1.5;
 }
 
+.page-footer {
+    padding: 18px 16px 24px;
+    color: var(--muted);
+    font-size: 12px;
+    text-align: center;
+}
+
 @media (max-width: 900px) {
-    .luoi-ky-quan {
+    .wonders-grid {
         grid-template-columns: repeat(2, 1fr);
     }
 }
 
 @media (max-width: 600px) {
-    .tieu-de {
+    .page-header {
         padding: 14px 16px;
     }
 
-    .tieu-de h1 {
+    .page-header h1 {
         font-size: 20px;
     }
 
-    .dan-nhap {
+    .intro {
         padding: 12px 16px;
         font-size: 14px;
     }
 
-    .luoi-ky-quan {
+    .wonders-grid {
         grid-template-columns: 1fr;
         padding: 16px;
     }
