@@ -28,7 +28,8 @@ body {
     color: var(--text);
     /* Nen trang trang tron, khong dung anh hay hoa tiet. */
     background-color: var(--page-bg);
-    font-family: Georgia, "Times New Roman", serif;
+    /* Cambria co du day du dau tieng Viet, khong bi doi font giua chu. */
+    font-family: Cambria, "Times New Roman", serif;
     font-size: 14px;
     line-height: 1.4;
 }
@@ -70,7 +71,6 @@ body {
     color: var(--red);
     font-size: 14px;
     line-height: 1.2;
-    letter-spacing: 1px;
 }
 
 .calendar-sheet .month {
