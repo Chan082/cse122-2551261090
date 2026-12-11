@@ -7,38 +7,46 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <main class="may-tinh">
-        <div class="man-hinh">
-            <div class="phep-tinh" id="phepTinh">0</div>
-            <div class="ket-qua" id="ketQua">0</div>
+    <header class="page-header">
+        <h1>Bài 15 - Máy tính bỏ túi</h1>
+    </header>
+
+    <main class="calculator">
+        <div class="screen" aria-label="Màn hình máy tính">
+            <div class="expression" id="expression">0</div>
+            <div class="result" id="result" aria-live="polite">0</div>
         </div>
 
-        <div class="ban-phim" id="banPhim">
-            <button type="button" class="nut nut-xoa" data-value="C">C</button>
-            <button type="button" class="nut nut-toan-tu" data-value="(">(</button>
-            <button type="button" class="nut nut-toan-tu" data-value=")">)</button>
-            <button type="button" class="nut nut-toan-tu" data-value="÷">÷</button>
+        <div class="keypad" id="keypad">
+            <button type="button" class="key key-clear" data-value="C">C</button>
+            <button type="button" class="key key-operator" data-value="(">(</button>
+            <button type="button" class="key key-operator" data-value=")">)</button>
+            <button type="button" class="key key-operator" data-value="÷">÷</button>
 
-            <button type="button" class="nut" data-value="7">7</button>
-            <button type="button" class="nut" data-value="8">8</button>
-            <button type="button" class="nut" data-value="9">9</button>
-            <button type="button" class="nut nut-toan-tu" data-value="×">×</button>
+            <button type="button" class="key" data-value="7">7</button>
+            <button type="button" class="key" data-value="8">8</button>
+            <button type="button" class="key" data-value="9">9</button>
+            <button type="button" class="key key-operator" data-value="×">×</button>
 
-            <button type="button" class="nut" data-value="4">4</button>
-            <button type="button" class="nut" data-value="5">5</button>
-            <button type="button" class="nut" data-value="6">6</button>
-            <button type="button" class="nut nut-toan-tu" data-value="−">−</button>
+            <button type="button" class="key" data-value="4">4</button>
+            <button type="button" class="key" data-value="5">5</button>
+            <button type="button" class="key" data-value="6">6</button>
+            <button type="button" class="key key-operator" data-value="−">−</button>
 
-            <button type="button" class="nut" data-value="1">1</button>
-            <button type="button" class="nut" data-value="2">2</button>
-            <button type="button" class="nut" data-value="3">3</button>
-            <button type="button" class="nut nut-toan-tu" data-value="+">+</button>
+            <button type="button" class="key" data-value="1">1</button>
+            <button type="button" class="key" data-value="2">2</button>
+            <button type="button" class="key" data-value="3">3</button>
+            <button type="button" class="key key-operator" data-value="+">+</button>
 
-            <button type="button" class="nut nut-khong" data-value="0">0</button>
-            <button type="button" class="nut" data-value=".">.</button>
-            <button type="button" class="nut nut-bang" data-value="=">=</button>
+            <button type="button" class="key key-zero" data-value="0">0</button>
+            <button type="button" class="key" data-value=".">.</button>
+            <button type="button" class="key key-equals" data-value="=">=</button>
         </div>
     </main>
+
+    <footer class="page-footer">
+        Đặng Phương Trang · MSSV 2551261090 · 2026
+    </footer>
 
     <script src="js/script.js"></script>
 </body>
