@@ -1,9 +1,10 @@
 :root {
-    --den: #000000;
-    --do: #C7232A;
-    --trang: #FFFFFF;
-    --xam-nhat: #F1F2F5;
-    --bong: rgba(0, 0, 0, 0.35);
+    --black: #000000;
+    --red: #C7232A;
+    --white: #FFFFFF;
+    --light-gray: #F1F2F5;
+    --muted: #64748B;
+    --shadow: rgba(0, 0, 0, 0.35);
 }
 
 * {
@@ -11,61 +12,94 @@
 }
 
 body {
-    margin: 0;
     min-height: 100vh;
-    padding: 48px 16px;
-    background-color: var(--xam-nhat);
+    margin: 0;
+    padding: 0 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: var(--light-gray);
     font-family: Arial, Helvetica, sans-serif;
 }
 
-.khung-dong-ho {
-    width: fit-content;
-    max-width: 100%;
-    margin: 0 auto;
+.page-header {
+    width: 100%;
+    padding: 32px 16px 0;
     text-align: center;
 }
 
-.man-hinh {
+.page-header h1 {
+    margin: 0;
+    color: var(--red);
+    font-size: 20px;
+    line-height: 1.3;
+}
+
+.clock {
+    width: fit-content;
+    max-width: 100%;
+    margin: 22px auto 0;
+    text-align: center;
+}
+
+.clock-screen {
     display: flex;
     justify-content: center;
     align-items: center;
     gap: 8px;
     padding: 22px 26px;
-    background-color: var(--den);
+    background-color: var(--black);
     border-radius: 14px;
-    box-shadow: 0 12px 30px var(--bong);
+    box-shadow: 0 12px 30px var(--shadow);
 }
 
-.so,
-.dau-hai-cham {
+.digit,
+.colon {
     display: block;
     height: 96px;
     width: auto;
 }
 
-.loi-chao {
+.greeting {
     margin: 22px 0 0;
-    color: var(--do);
+    color: var(--red);
     font-size: 22px;
     font-weight: bold;
 }
 
+.page-footer {
+    width: 100%;
+    margin-top: 8px;
+    padding: 28px 16px 20px;
+    color: var(--muted);
+    font-size: 12px;
+    text-align: center;
+}
+
 @media (max-width: 600px) {
     body {
-        padding: 28px 12px;
+        padding: 0 12px;
     }
 
-    .man-hinh {
+    .page-header {
+        padding-top: 24px;
+    }
+
+    .page-header h1 {
+        font-size: 17px;
+    }
+
+    .clock-screen {
         gap: 4px;
         padding: 14px;
     }
 
-    .so,
-    .dau-hai-cham {
+    .digit,
+    .colon {
         height: 58px;
     }
 
-    .loi-chao {
+    .greeting {
         font-size: 18px;
     }
 }
