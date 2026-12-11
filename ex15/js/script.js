@@ -1,94 +1,94 @@
 // Bài 15 - Máy tính bỏ túi: lắng nghe sự kiện bấm phím và tính biểu thức an toàn
-const oPhepTinh = document.getElementById("phepTinh");
-const oKetQua = document.getElementById("ketQua");
-const banPhim = document.getElementById("banPhim");
+const expressionEl = document.getElementById("expression");
+const resultEl = document.getElementById("result");
+const keypad = document.getElementById("keypad");
 
-let bieuThuc = "";
-let vuaTinh = false;
+let expression = "";
+let justEvaluated = false;
 
-function hienThiBieuThuc() {
-    oPhepTinh.textContent = bieuThuc === "" ? "0" : bieuThuc;
+function renderExpression() {
+    expressionEl.textContent = expression === "" ? "0" : expression;
 }
 
-function themKyTu(kyTu) {
-    if (kyTu === "C") {
-        bieuThuc = "";
-        vuaTinh = false;
-        oKetQua.textContent = "0";
-        hienThiBieuThuc();
+function addToken(token) {
+    if (token === "C") {
+        expression = "";
+        justEvaluated = false;
+        resultEl.textContent = "0";
+        renderExpression();
         return;
     }
 
-    if (kyTu === "=") {
-        tinhKetQua();
+    if (token === "=") {
+        calculateResult();
         return;
     }
 
-    // Nếu vừa tính xong mà bấm số/ dấu mở ngoặc thì bắt đầu biểu thức mới
-    if (vuaTinh) {
-        if (/[0-9(.]/.test(kyTu)) {
-            bieuThuc = "";
+    // Nếu vừa tính xong mà bấm số/dấu mở ngoặc thì bắt đầu biểu thức mới
+    if (justEvaluated) {
+        if (/[0-9(.]/.test(token)) {
+            expression = "";
         }
-        vuaTinh = false;
+        justEvaluated = false;
     }
 
-    bieuThuc += kyTu;
-    hienThiBieuThuc();
+    expression += token;
+    renderExpression();
 }
 
-function tinhKetQua() {
-    if (bieuThuc === "") {
+function calculateResult() {
+    if (expression === "") {
         return;
     }
 
     // Chỉ cho phép chữ số, toán tử và dấu ngoặc để tránh chèn mã độc
-    if (!/^[0-9+\-*/().×÷−\s]+$/.test(bieuThuc)) {
-        oKetQua.textContent = "Lỗi";
+    if (!/^[0-9+\-*/().×÷−\s]+$/.test(expression)) {
+        resultEl.textContent = "Lỗi";
         return;
     }
 
-    const bieuThucAnToan = bieuThuc
+    const safeExpression = expression
         .replace(/×/g, "*")
         .replace(/÷/g, "/")
         .replace(/−/g, "-");
 
     try {
-        const giaTri = Function('"use strict"; return (' + bieuThucAnToan + ");")();
+        const value = Function('"use strict"; return (' + safeExpression + ");")();
 
-        if (typeof giaTri !== "number" || !isFinite(giaTri)) {
-            oKetQua.textContent = "Lỗi";
+        if (typeof value !== "number" || !isFinite(value)) {
+            resultEl.textContent = "Lỗi";
             return;
         }
 
-        oKetQua.textContent = Number(giaTri.toFixed(10)).toString();
-        vuaTinh = true;
-    } catch (loi) {
-        oKetQua.textContent = "Lỗi";
+        resultEl.textContent = Number(value.toFixed(10)).toString();
+        justEvaluated = true;
+    } catch (error) {
+        resultEl.textContent = "Lỗi";
     }
 }
 
-banPhim.addEventListener("click", function (suKien) {
-    const nut = suKien.target.closest("button[data-value]");
-    if (nut) {
-        themKyTu(nut.dataset.value);
+keypad.addEventListener("click", function (event) {
+    const key = event.target.closest("button[data-value]");
+    if (key) {
+        addToken(key.dataset.value);
     }
 });
 
 // Hỗ trợ gõ phím trên bàn phím máy tính
-document.addEventListener("keydown", function (suKien) {
-    const phim = suKien.key;
+document.addEventListener("keydown", function (event) {
+    const key = event.key;
 
-    if (/^[0-9()+\-*/.=]$/.test(phim)) {
-        suKien.preventDefault();
-        themKyTu(phim === "*" ? "×" : phim === "/" ? "÷" : phim);
-    } else if (phim === "Enter") {
-        suKien.preventDefault();
-        themKyTu("=");
-    } else if (phim === "Backspace") {
-        suKien.preventDefault();
-        bieuThuc = bieuThuc.slice(0, -1);
-        hienThiBieuThuc();
-    } else if (phim === "Escape") {
-        themKyTu("C");
+    if (/^[0-9()+\-*/.=]$/.test(key)) {
+        event.preventDefault();
+        addToken(key === "*" ? "×" : key === "/" ? "÷" : key);
+    } else if (key === "Enter") {
+        event.preventDefault();
+        addToken("=");
+    } else if (key === "Backspace") {
+        event.preventDefault();
+        expression = expression.slice(0, -1);
+        renderExpression();
+    } else if (key === "Escape") {
+        addToken("C");
     }
 });
