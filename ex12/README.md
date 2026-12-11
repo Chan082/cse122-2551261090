@@ -27,8 +27,17 @@ ex12/
 - `Date` và `Intl.DateTimeFormat("vi-VN")` để tính thứ trong tuần.
 - Kiểm tra dữ liệu: ngày 1–31, tháng 1–12, năm 1900–2100, chặn ngày không tồn tại.
 - Lời chào tự đổi theo giờ: sáng, chiều, tối.
-- Giao diện responsive bằng Flexbox và `@media`.
+- `header` và `footer` là con trực tiếp của `body`, tách khỏi nội dung chính.
+- Giao diện responsive bằng Flexbox và `@media`; class/ID đặt tên tiếng Anh.
 
 ## Usage (Cách chạy)
 
 Mở file `index.html` bằng trình duyệt hiện đại, nhập ngày/tháng/năm và bấm **In lịch**. Không cần cài thêm thư viện.
+
+## Author / Contact (Tác giả / Liên hệ)
+
+- **Full name**: Đặng Phương Trang
+- **Student ID**: 2551261090
+- **Email**: 146441701+Chan082@users.noreply.github.com
+- **GitHub**: [@Chan082](https://github.com/Chan082)
+- **Course**: CSE122 - Lập trình Web
