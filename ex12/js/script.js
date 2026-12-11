@@ -27,10 +27,9 @@
         greetingEl.textContent = greeting;
     }
 
-    // Tính thứ trong tuần bằng Intl.DateTimeFormat.
+    // Tính thứ trong tuần bằng Intl.DateTimeFormat (ví dụ "Thứ Năm").
     function getWeekdayName(date) {
-        var weekday = new Intl.DateTimeFormat("vi-VN", { weekday: "long" }).format(date);
-        return weekday.charAt(0).toUpperCase() + weekday.slice(1).toLowerCase();
+        return new Intl.DateTimeFormat("vi-VN", { weekday: "long" }).format(date);
     }
 
     function showError(message) {
