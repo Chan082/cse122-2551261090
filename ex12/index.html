@@ -7,33 +7,33 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <main class="khung-bai">
-        <section class="lich" id="ket-qua">
-            <div class="nam" id="nam-hien-thi">2026</div>
-            <div class="thang" id="thang-hien-thi">Tháng 12</div>
-            <div class="ngay" id="ngay-hien-thi">24</div>
-            <div class="thu" id="thu-hien-thi">Thứ hai</div>
+    <main class="calendar-card">
+        <section class="calendar" id="calendar" aria-label="Lịch hiện tại">
+            <div class="year" id="year-display">2026</div>
+            <div class="month" id="month-display">Tháng 12</div>
+            <div class="day" id="day-display">24</div>
+            <div class="weekday" id="weekday-display">Thứ hai</div>
         </section>
 
-        <p class="chao" id="loi-chao">Chào buổi sáng!</p>
+        <p class="greeting" id="greeting">Chào buổi sáng!</p>
 
-        <form class="bieu-mau" id="form-lich" novalidate>
-            <label for="ngay">
+        <form class="calendar-form" id="calendar-form" novalidate>
+            <label for="day">
                 Ngày
-                <input type="number" id="ngay" name="ngay" min="1" max="31" value="24" required>
+                <input type="number" id="day" name="day" min="1" max="31" value="24" required>
             </label>
-            <label for="thang">
+            <label for="month">
                 Tháng
-                <input type="number" id="thang" name="thang" min="1" max="12" value="12" required>
+                <input type="number" id="month" name="month" min="1" max="12" value="12" required>
             </label>
-            <label for="nam">
+            <label for="year">
                 Năm
-                <input type="number" id="nam" name="nam" min="1900" max="2100" value="2026" required>
+                <input type="number" id="year" name="year" min="1900" max="2100" value="2026" required>
             </label>
             <button type="submit">In lịch</button>
         </form>
 
-        <p class="loi" id="loi" role="alert" hidden></p>
+        <p class="form-error" id="form-error" role="alert" hidden></p>
     </main>
 
     <script src="js/script.js"></script>
