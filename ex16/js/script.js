@@ -1,87 +1,88 @@
 // Bài 16 - Ứng dụng quản lý danh sách việc cần làm (To-do List)
-const formThem = document.getElementById("formThem");
-const oTenViec = document.getElementById("oTenViec");
-const danhSach = document.getElementById("danhSach");
-const chanTrang = document.getElementById("chanTrang");
+const addForm = document.getElementById("add-form");
+const newTaskInput = document.getElementById("new-task");
+const taskList = document.getElementById("task-list");
+const taskSummary = document.getElementById("task-summary");
 
 // Cập nhật dòng thống kê "Còn X việc chưa hoàn thành"
-function capNhatChanTrang() {
-    const cacViec = danhSach.querySelectorAll(".muc-cong-viec");
-    let chuaXong = 0;
+function updateSummary() {
+    const tasks = taskList.querySelectorAll(".task-item");
+    let remaining = 0;
 
-    cacViec.forEach(function (viec) {
-        if (!viec.classList.contains("done")) {
-            chuaXong += 1;
+    tasks.forEach(function (task) {
+        if (!task.classList.contains("is-done")) {
+            remaining += 1;
         }
     });
 
-    chanTrang.textContent = chuaXong === 0
+    taskSummary.textContent = remaining === 0
         ? "Đã hoàn thành tất cả công việc!"
-        : "Còn " + chuaXong + " việc chưa hoàn thành";
+        : "Còn " + remaining + " việc chưa hoàn thành";
 }
 
 // Tạo một dòng công việc mới
-function taoMucCongViec(ten) {
-    const muc = document.createElement("li");
-    muc.className = "muc-cong-viec";
+function createTaskItem(name) {
+    const item = document.createElement("li");
+    item.className = "task-item";
 
-    const oKiem = document.createElement("input");
-    oKiem.type = "checkbox";
-    oKiem.className = "o-kiem";
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.className = "task-checkbox";
+    checkbox.setAttribute("aria-label", "Đánh dấu hoàn thành: " + name);
 
-    const tenViec = document.createElement("span");
-    tenViec.className = "ten-viec";
-    tenViec.textContent = ten;
+    const nameEl = document.createElement("span");
+    nameEl.className = "task-name";
+    nameEl.textContent = name;
 
-    const nutXoa = document.createElement("button");
-    nutXoa.type = "button";
-    nutXoa.className = "nut-xoa";
-    nutXoa.textContent = "Xóa";
+    const deleteButton = document.createElement("button");
+    deleteButton.type = "button";
+    deleteButton.className = "delete-button";
+    deleteButton.textContent = "Xóa";
 
-    muc.appendChild(oKiem);
-    muc.appendChild(tenViec);
-    muc.appendChild(nutXoa);
-    return muc;
+    item.appendChild(checkbox);
+    item.appendChild(nameEl);
+    item.appendChild(deleteButton);
+    return item;
 }
 
 // Thêm việc mới khi gửi form (bấm nút Thêm hoặc nhấn Enter)
-formThem.addEventListener("submit", function (suKien) {
-    suKien.preventDefault();
+addForm.addEventListener("submit", function (event) {
+    event.preventDefault();
 
-    const ten = oTenViec.value.trim();
-    if (ten === "") {
-        oTenViec.focus();
+    const name = newTaskInput.value.trim();
+    if (name === "") {
+        newTaskInput.focus();
         return;
     }
 
-    danhSach.appendChild(taoMucCongViec(ten));
-    oTenViec.value = "";
-    oTenViec.focus();
-    capNhatChanTrang();
+    taskList.appendChild(createTaskItem(name));
+    newTaskInput.value = "";
+    newTaskInput.focus();
+    updateSummary();
 });
 
 // Bật / tắt trạng thái hoàn thành và xóa công việc
-danhSach.addEventListener("click", function (suKien) {
-    const muc = suKien.target.closest(".muc-cong-viec");
-    if (!muc) {
+taskList.addEventListener("click", function (event) {
+    const item = event.target.closest(".task-item");
+    if (!item) {
         return;
     }
 
-    if (suKien.target.closest(".nut-xoa")) {
-        muc.remove();
-        capNhatChanTrang();
+    if (event.target.closest(".delete-button")) {
+        item.remove();
+        updateSummary();
         return;
     }
 
     // Bấm vào dòng hoặc vào ô vuông đều đổi trạng thái
-    const oKiem = muc.querySelector(".o-kiem");
-    if (suKien.target.classList.contains("o-kiem")) {
-        muc.classList.toggle("done", oKiem.checked);
+    const checkbox = item.querySelector(".task-checkbox");
+    if (event.target.classList.contains("task-checkbox")) {
+        item.classList.toggle("is-done", checkbox.checked);
     } else {
-        oKiem.checked = !oKiem.checked;
-        muc.classList.toggle("done", oKiem.checked);
+        checkbox.checked = !checkbox.checked;
+        item.classList.toggle("is-done", checkbox.checked);
     }
-    capNhatChanTrang();
+    updateSummary();
 });
 
-capNhatChanTrang();
+updateSummary();
