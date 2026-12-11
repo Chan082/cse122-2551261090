@@ -1,140 +1,140 @@
 // Bài 17 - Kiểm tra dữ liệu biểu mẫu bằng JavaScript (Form Validation)
-const formDangKy = document.getElementById("formDangKy");
-const thanhCong = document.getElementById("thanhCong");
+const signupForm = document.getElementById("signup-form");
+const successMessage = document.getElementById("success-message");
 
-const truong = {
-    hoTen: {
-        input: document.getElementById("hoTen"),
-        tb: document.getElementById("tbHoTen")
+const fields = {
+    fullName: {
+        input: document.getElementById("full-name"),
+        message: document.getElementById("full-name-message")
     },
     email: {
         input: document.getElementById("email"),
-        tb: document.getElementById("tbEmail")
+        message: document.getElementById("email-message")
     },
-    matKhau: {
-        input: document.getElementById("matKhau"),
-        tb: document.getElementById("tbMatKhau")
+    password: {
+        input: document.getElementById("password"),
+        message: document.getElementById("password-message")
     },
-    xacNhan: {
-        input: document.getElementById("xacNhan"),
-        tb: document.getElementById("tbXacNhan")
+    confirmPassword: {
+        input: document.getElementById("confirm-password"),
+        message: document.getElementById("confirm-password-message")
     }
 };
 
-function kiemTraHoTen(giaTri) {
-    const ten = giaTri.trim();
-    if (ten === "") {
-        return { hopLe: false, thongBao: "Họ tên không được để trống" };
+function validateFullName(value) {
+    const name = value.trim();
+    if (name === "") {
+        return { valid: false, message: "Họ tên không được để trống" };
     }
-    if (ten.length < 2) {
-        return { hopLe: false, thongBao: "Họ tên phải có ít nhất 2 ký tự" };
+    if (name.length < 2) {
+        return { valid: false, message: "Họ tên phải có ít nhất 2 ký tự" };
     }
-    return { hopLe: true, thongBao: "Hợp lệ" };
+    return { valid: true, message: "Hợp lệ" };
 }
 
-function kiemTraEmail(giaTri) {
-    const email = giaTri.trim();
+function validateEmail(value) {
+    const email = value.trim();
     if (email === "") {
-        return { hopLe: false, thongBao: "Email không được để trống" };
+        return { valid: false, message: "Email không được để trống" };
     }
     if (!email.includes("@")) {
-        return { hopLe: false, thongBao: "Email không hợp lệ (thiếu @)" };
+        return { valid: false, message: "Email không hợp lệ (thiếu @)" };
     }
 
-    const phanMien = email.split("@")[1];
-    if (!phanMien || !phanMien.includes(".")) {
-        return { hopLe: false, thongBao: "Email không hợp lệ (thiếu tên miền)" };
+    const domain = email.split("@")[1];
+    if (!domain || !domain.includes(".")) {
+        return { valid: false, message: "Email không hợp lệ (thiếu tên miền)" };
     }
 
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        return { hopLe: false, thongBao: "Email không hợp lệ" };
+        return { valid: false, message: "Email không hợp lệ" };
     }
-    return { hopLe: true, thongBao: "Hợp lệ" };
+    return { valid: true, message: "Hợp lệ" };
 }
 
-function kiemTraMatKhau(giaTri) {
-    if (giaTri === "") {
-        return { hopLe: false, thongBao: "Mật khẩu không được để trống" };
+function validatePassword(value) {
+    if (value === "") {
+        return { valid: false, message: "Mật khẩu không được để trống" };
     }
-    if (giaTri.length < 6) {
-        return { hopLe: false, thongBao: "Mật khẩu phải có ít nhất 6 ký tự" };
+    if (value.length < 6) {
+        return { valid: false, message: "Mật khẩu phải có ít nhất 6 ký tự" };
     }
-    return { hopLe: true, thongBao: "Hợp lệ" };
+    return { valid: true, message: "Hợp lệ" };
 }
 
-function kiemTraXacNhan(giaTri) {
-    if (giaTri === "") {
-        return { hopLe: false, thongBao: "Vui lòng xác nhận mật khẩu" };
+function validateConfirmPassword(value) {
+    if (value === "") {
+        return { valid: false, message: "Vui lòng xác nhận mật khẩu" };
     }
-    if (giaTri !== truong.matKhau.input.value) {
-        return { hopLe: false, thongBao: "Mật khẩu xác nhận không khớp" };
+    if (value !== fields.password.input.value) {
+        return { valid: false, message: "Mật khẩu xác nhận không khớp" };
     }
-    return { hopLe: true, thongBao: "Hợp lệ" };
+    return { valid: true, message: "Hợp lệ" };
 }
 
-const hamKiemTra = {
-    hoTen: kiemTraHoTen,
-    email: kiemTraEmail,
-    matKhau: kiemTraMatKhau,
-    xacNhan: kiemTraXacNhan
+const validators = {
+    fullName: validateFullName,
+    email: validateEmail,
+    password: validatePassword,
+    confirmPassword: validateConfirmPassword
 };
 
 // Hiển thị viền, nền và dòng thông báo theo kết quả kiểm tra
-function capNhatTruong(tenTruong) {
-    const doiTuong = truong[tenTruong];
-    const ketQua = hamKiemTra[tenTruong](doiTuong.input.value);
+function updateField(name) {
+    const field = fields[name];
+    const result = validators[name](field.input.value);
 
-    doiTuong.input.classList.remove("loi", "ok");
-    doiTuong.tb.classList.remove("loi", "ok");
+    field.input.classList.remove("is-invalid", "is-valid");
+    field.message.classList.remove("is-invalid", "is-valid");
 
-    if (ketQua.hopLe) {
-        doiTuong.input.classList.add("ok");
-        doiTuong.tb.classList.add("ok");
-        doiTuong.tb.textContent = "✓ " + ketQua.thongBao;
-        doiTuong.input.setAttribute("aria-invalid", "false");
+    if (result.valid) {
+        field.input.classList.add("is-valid");
+        field.message.classList.add("is-valid");
+        field.message.textContent = "✓ " + result.message;
+        field.input.setAttribute("aria-invalid", "false");
     } else {
-        doiTuong.input.classList.add("loi");
-        doiTuong.tb.classList.add("loi");
-        doiTuong.tb.textContent = "✗ " + ketQua.thongBao;
-        doiTuong.input.setAttribute("aria-invalid", "true");
+        field.input.classList.add("is-invalid");
+        field.message.classList.add("is-invalid");
+        field.message.textContent = "✗ " + result.message;
+        field.input.setAttribute("aria-invalid", "true");
     }
 }
 
 // Kiểm tra ngay khi người dùng nhập (input event)
-Object.keys(truong).forEach(function (tenTruong) {
-    truong[tenTruong].input.addEventListener("input", function () {
-        capNhatTruong(tenTruong);
+Object.keys(fields).forEach(function (name) {
+    fields[name].input.addEventListener("input", function () {
+        updateField(name);
 
         // Đổi mật khẩu thì kiểm tra lại luôn ô xác nhận
-        if (tenTruong === "matKhau" && truong.xacNhan.input.value !== "") {
-            capNhatTruong("xacNhan");
+        if (name === "password" && fields.confirmPassword.input.value !== "") {
+            updateField("confirmPassword");
         }
-        thanhCong.classList.remove("hien");
+        successMessage.classList.remove("is-visible");
     });
 });
 
 // Kiểm tra toàn bộ khi bấm nút Đăng ký
-formDangKy.addEventListener("submit", function (suKien) {
-    suKien.preventDefault();
+signupForm.addEventListener("submit", function (event) {
+    event.preventDefault();
 
-    let hopLeTatCa = true;
-    let oLoiDauTien = null;
+    let allValid = true;
+    let firstInvalidInput = null;
 
-    Object.keys(truong).forEach(function (tenTruong) {
-        capNhatTruong(tenTruong);
-        if (!hamKiemTra[tenTruong](truong[tenTruong].input.value).hopLe) {
-            hopLeTatCa = false;
-            if (oLoiDauTien === null) {
-                oLoiDauTien = truong[tenTruong].input;
+    Object.keys(fields).forEach(function (name) {
+        updateField(name);
+        if (!validators[name](fields[name].input.value).valid) {
+            allValid = false;
+            if (firstInvalidInput === null) {
+                firstInvalidInput = fields[name].input;
             }
         }
     });
 
-    if (hopLeTatCa) {
-        thanhCong.textContent = "✓ Đăng ký thành công!";
-        thanhCong.classList.add("hien");
+    if (allValid) {
+        successMessage.textContent = "✓ Đăng ký thành công!";
+        successMessage.classList.add("is-visible");
     } else {
-        thanhCong.classList.remove("hien");
-        oLoiDauTien.focus();
+        successMessage.classList.remove("is-visible");
+        firstInvalidInput.focus();
     }
 });
