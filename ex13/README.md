@@ -31,7 +31,10 @@ ex13/
 - Đổi chữ số thành ảnh tương ứng: `0` → `images/00.gif`, `9` → `images/09.gif`.
 - `setInterval(updateClock, 1000)` cập nhật đồng hồ mỗi giây.
 - Lời chào theo giờ: trước 12h sáng, 12–17h chiều, sau 17h tối.
-- Khung đồng hồ nền đen, chữ LED đỏ, responsive bằng `@media`.
+- Hai dấu hai chấm dùng ảnh GIF động `haicham.gif` (2 khung hình, 500ms/khung) nên tự nhấp nháy.
+- Bố cục: thẻ xám `#F1F2F5` bọc màn hình đen bo góc, bên dưới là thẻ trắng chứa lời chào màu đỏ.
+- Lời chào dùng font serif `Sylfaen`, dự phòng `"Times New Roman"`, `Times`, `serif`.
+- Responsive bằng `@media`: ảnh LED thu nhỏ theo chiều rộng màn hình, không tràn ngang ở 360px.
 - Class/ID và tên ảnh đặt bằng tiếng Anh; `header` và `footer` là con trực tiếp của `body`.
 
 ## Usage (Cách chạy)
