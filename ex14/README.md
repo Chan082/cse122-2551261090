@@ -2,7 +2,7 @@
 
 ## Description (Mô tả)
 
-Trang giới thiệu **6 kỳ quan thiên nhiên Việt Nam** dưới dạng lưới 3 cột. Mỗi thẻ gồm ảnh, tiêu đề đánh số 1–6 và mô tả ngắn: Vịnh Hạ Long, Hang Sơn Đoòng, Thác Bản Giốc, Fansipan, Đồng bằng sông Cửu Long và Động Phong Nha.
+Trang giới thiệu **6 kỳ quan thiên nhiên Việt Nam** dưới dạng lưới 3 cột. Toàn bộ thẻ được kết xuất từ một mảng đối tượng trong JavaScript, mỗi thẻ gồm ảnh, tiêu đề đánh số 1–6 và mô tả ngắn: Vịnh Hạ Long, Hang Sơn Đoòng, Thác Bản Giốc, Fansipan, Đồng bằng sông Cửu Long và Động Phong Nha.
 
 ## Demo (Ảnh chụp giao diện)
 
@@ -15,6 +15,8 @@ ex14/
 ├── index.html
 ├── css/
 │   └── style.css
+├── js/
+│   └── script.js
 ├── images/
 │   ├── 1-vinh-ha-long.jpg
 │   ├── 2-son-doong.jpg
@@ -29,9 +31,10 @@ ex14/
 ## Techniques (Kỹ thuật chính)
 
 - `header` nền xanh lá `#2E7D32`, tiêu đề vàng `#FFEB3B`, căn giữa; `header` là con trực tiếp của `body`.
-- Đoạn dẫn nhập in nghiêng, màu `#1b5e20`, có đường kẻ dưới.
-- `CSS Grid` với `grid-template-columns: repeat(3, 1fr)` và `gap: 18px`.
-- Thẻ `article` viền xanh, bo góc 8px; ảnh `height: 150px; object-fit: cover`.
+- Đoạn dẫn nhập in nghiêng, màu `#1b5e20`, `padding: 14px 24px`, có đường kẻ dưới `#e0e6df`.
+- `CSS Grid` với `grid-template-columns: repeat(3, 1fr)`, `gap: 18px`, `padding: 20px 24px`.
+- Kết xuất giao diện từ mảng dữ liệu: mảng `wonders` gồm 6 đối tượng `{ name, image, description }`, hàm `createWonderCard()` tạo từng `article` rồi gắn vào lưới bằng `forEach`.
+- Thẻ `article` viền `#e0e6df`, bo góc 8px; ảnh `height: 150px; object-fit: cover` và có viền dưới xanh `3px solid #2E7D32`.
 - Mỗi ảnh nằm trong `figure` có `tabindex="0"` và `aria-label`; `figure:focus-within` hiện viền xanh `#38bdf8` khi điều hướng bằng bàn phím.
 - Ba ảnh đầu tải ngay (`loading="eager"`), ba ảnh cuối tải lười (`loading="lazy"`); ảnh có `width`, `height`, `decoding="async"`.
 - Responsive: 2 cột ở màn hình vừa, 1 cột ở điện thoại.
