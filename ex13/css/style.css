@@ -3,8 +3,8 @@
     --red: #C7232A;
     --white: #FFFFFF;
     --light-gray: #F1F2F5;
+    --screen-border: #BDBDBF;
     --muted: #64748B;
-    --shadow: rgba(0, 0, 0, 0.35);
 }
 
 * {
@@ -14,92 +14,109 @@
 body {
     min-height: 100vh;
     margin: 0;
-    padding: 0 16px;
+    padding: 0;
     display: flex;
     flex-direction: column;
     align-items: center;
-    background-color: var(--light-gray);
-    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--white);
+    font-family: Sylfaen, "Times New Roman", Times, serif;
 }
 
 .page-header {
     width: 100%;
-    padding: 32px 16px 0;
+    padding: 36px 16px 0;
     text-align: center;
 }
 
 .page-header h1 {
     margin: 0;
     color: var(--red);
-    font-size: 20px;
+    font-size: 26px;
     line-height: 1.3;
 }
 
 .clock {
-    width: fit-content;
-    max-width: 100%;
-    margin: 22px auto 0;
-    text-align: center;
+    width: 100%;
+    max-width: 564px;
+    margin: 24px auto 0;
+    padding: 0 16px;
+}
+
+.clock-card {
+    padding-bottom: 20px;
+    background-color: var(--light-gray);
 }
 
 .clock-screen {
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 8px;
-    padding: 22px 26px;
+    gap: 5px;
+    padding: 26px 0;
+    overflow: hidden;
     background-color: var(--black);
-    border-radius: 14px;
-    box-shadow: 0 12px 30px var(--shadow);
+    border: 1px solid var(--screen-border);
+    border-radius: 16px;
 }
 
 .digit,
 .colon {
     display: block;
-    height: 96px;
+    flex-shrink: 0;
+    height: clamp(40px, calc((100vw - 67px) / 4.13), 120px);
     width: auto;
 }
 
+.greeting-card {
+    margin: 48px 34px 0;
+    padding: 16px 20px 20px;
+    background-color: var(--white);
+    border-radius: 16px;
+}
+
 .greeting {
-    margin: 22px 0 0;
+    margin: 0;
     color: var(--red);
-    font-size: 22px;
+    font-size: clamp(22px, 8.08vw, 56px);
     font-weight: bold;
+    line-height: 1.2;
+    text-align: center;
 }
 
 .page-footer {
     width: 100%;
     margin-top: 8px;
-    padding: 28px 16px 20px;
+    padding: 24px 16px 20px;
     color: var(--muted);
-    font-size: 12px;
+    font-size: 13px;
     text-align: center;
 }
 
-@media (max-width: 600px) {
-    body {
-        padding: 0 12px;
-    }
-
+@media (max-width: 560px) {
     .page-header {
         padding-top: 24px;
     }
 
     .page-header h1 {
-        font-size: 17px;
+        font-size: 20px;
+    }
+
+    .clock {
+        padding: 0 12px;
     }
 
     .clock-screen {
         gap: 4px;
-        padding: 14px;
+        padding: 16px 0;
     }
 
-    .digit,
-    .colon {
-        height: 58px;
+    .greeting-card {
+        margin: 28px 14px 14px;
+        padding: 14px 12px 16px;
+        border-radius: 12px;
     }
 
-    .greeting {
-        font-size: 18px;
+    .page-footer {
+        font-size: 12px;
     }
 }
