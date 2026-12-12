@@ -23,12 +23,12 @@ function setDigitImage(element, digit) {
 
 function getGreeting(hour) {
     if (hour < 12) {
-        return "Chào buổi sáng!";
+        return "Chào buổi sáng";
     }
     if (hour < 18) {
-        return "Chào buổi chiều!";
+        return "Chào buổi chiều";
     }
-    return "Chào buổi tối!";
+    return "Chào buổi tối";
 }
 
 function updateClock() {
