@@ -1,14 +1,13 @@
 :root {
-    --orange-dark: #C2410C;
-    --orange-border: #FED7AA;
-    --page-bg: #FFF7ED;
-    --green: #16A34A;
-    --red: #DC2626;
-    --red-light: #FEF2F2;
-    --text: #374151;
-    --text-muted: #6B7280;
-    --white: #FFFFFF;
-    --muted: #6B7280;
+    --cam-dam: #C2410C;
+    --cam-vien: #FED7AA;
+    --nen-trang: #FFF7ED;
+    --xanh: #16A34A;
+    --do: #DC2626;
+    --hong-nhat: #FEF2F2;
+    --chu: #374151;
+    --chu-mo: #6B7280;
+    --trang: #FFFFFF;
 }
 
 * {
@@ -18,12 +17,10 @@
 body {
     min-height: 100vh;
     margin: 0;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    background-color: var(--page-bg);
+    padding: 0 16px 32px;
+    background-color: var(--nen-trang);
     font-family: Arial, Helvetica, sans-serif;
-    color: var(--text);
+    color: var(--chu);
 }
 
 .page-header {
@@ -33,108 +30,103 @@ body {
 
 .page-header h1 {
     margin: 0;
-    color: var(--orange-dark);
+    color: var(--cam-dam);
     font-size: 20px;
     line-height: 1.3;
 }
 
-.main-content {
-    padding: 20px 16px 0;
-}
-
-.signup-form {
+.thedk {
     width: 560px;
     max-width: 100%;
-    margin: 0 auto;
+    margin: 20px auto 0;
     padding: 28px;
-    background-color: var(--white);
-    border: 1px solid var(--orange-border);
+    background-color: var(--trang);
+    border: 1px solid var(--cam-vien);
     border-radius: 12px;
 }
 
-.signup-form h2 {
+.thedk h2 {
     margin: 0 0 6px;
-    color: var(--orange-dark);
+    color: var(--cam-dam);
     font-size: 24px;
     text-align: center;
 }
 
-.form-description {
+.mo-ta {
     margin: 0 0 10px;
-    color: var(--text-muted);
+    color: var(--chu-mo);
     font-size: 13px;
     text-align: center;
 }
 
-.field {
+.nhom-o {
     margin-top: 14px;
 }
 
-.field label {
+.nhom-o label {
     display: block;
     margin-bottom: 6px;
-    color: var(--text);
+    color: var(--chu);
     font-size: 14px;
     font-weight: bold;
 }
 
-.field input {
+.nhom-o input {
     display: block;
     width: 100%;
     padding: 10px 12px;
     border: 2px solid #D1D5DB;
     border-radius: 8px;
-    background-color: var(--white);
-    color: var(--text);
+    background-color: var(--trang);
+    color: var(--chu);
     font-family: inherit;
     font-size: 14px;
     outline: none;
     transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
-.field input:focus {
-    border-color: var(--orange-dark);
+.nhom-o input:focus {
+    border-color: var(--cam-dam);
 }
 
 /* Trạng thái không hợp lệ */
-.field input.is-invalid {
-    border-color: var(--red);
-    background-color: var(--red-light);
-    color: var(--red);
+.nhom-o input.loi {
+    border-color: var(--do);
+    background-color: var(--hong-nhat);
 }
 
 /* Trạng thái hợp lệ */
-.field input.is-valid {
-    border-color: var(--green);
-    background-color: var(--white);
-    color: var(--text);
+.nhom-o input.ok {
+    border-color: var(--xanh);
+    background-color: var(--trang);
 }
 
-.field-message {
+.tb {
     display: none;
     margin-top: 6px;
     font-size: 13px;
+    line-height: 1.4;
 }
 
-.field-message.is-invalid {
+.tb.loi {
     display: block;
-    color: var(--red);
+    color: var(--do);
 }
 
-.field-message.is-valid {
+.tb.ok {
     display: block;
-    color: var(--green);
+    color: var(--xanh);
 }
 
-.submit-button {
+.thedk button[type="submit"] {
     display: block;
     width: 100%;
     margin-top: 20px;
     padding: 12px;
     border: none;
     border-radius: 8px;
-    background-color: var(--orange-dark);
-    color: var(--white);
+    background-color: var(--cam-dam);
+    color: var(--trang);
     font-family: inherit;
     font-size: 16px;
     font-weight: bold;
@@ -142,27 +134,27 @@ body {
     transition: filter 0.2s ease;
 }
 
-.submit-button:hover {
+.thedk button[type="submit"]:hover {
     filter: brightness(1.1);
 }
 
-.success-message {
+.thong-bao {
     display: none;
     margin: 12px 0 0;
-    color: var(--green);
+    color: var(--xanh);
     font-size: 14px;
     font-weight: bold;
     text-align: center;
 }
 
-.success-message.is-visible {
+.thong-bao.hien {
     display: block;
 }
 
 .page-footer {
-    margin-top: 8px;
+    width: 100%;
     padding: 24px 16px 20px;
-    color: var(--muted);
+    color: var(--chu-mo);
     font-size: 12px;
     text-align: center;
 }
@@ -176,15 +168,11 @@ body {
         font-size: 17px;
     }
 
-    .main-content {
-        padding: 14px 12px 0;
-    }
-
-    .signup-form {
+    .thedk {
         padding: 20px;
     }
 
-    .signup-form h2 {
+    .thedk h2 {
         font-size: 20px;
     }
 }
