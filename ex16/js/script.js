@@ -1,88 +1,129 @@
-// Bài 16 - Ứng dụng quản lý danh sách việc cần làm (To-do List)
-const addForm = document.getElementById("add-form");
-const newTaskInput = document.getElementById("new-task");
-const taskList = document.getElementById("task-list");
-const taskSummary = document.getElementById("task-summary");
+// Bài 16 - Danh sách việc cần làm: quản lý mảng trạng thái và cập nhật DOM
+const formViec = document.getElementById("form-viec");
+const oNhap = document.getElementById("o-nhap");
+const danhSach = document.getElementById("danh-sach");
+const chanTrang = document.getElementById("chan-trang");
 
-// Cập nhật dòng thống kê "Còn X việc chưa hoàn thành"
-function updateSummary() {
-    const tasks = taskList.querySelectorAll(".task-item");
-    let remaining = 0;
+// Mảng trạng thái công việc: mỗi phần tử gồm tên và trạng thái hoàn thành
+const danhSachViec = [
+    { ten: "Hoàn thành bài tập Lập trình Web", xong: true },
+    { ten: "Đọc chương HTML5 cơ bản", xong: true },
+    { ten: "Làm bài tập CSS Grid", xong: false },
+    { ten: "Quay video OBS nộp bài", xong: false }
+];
 
-    tasks.forEach(function (task) {
-        if (!task.classList.contains("is-done")) {
-            remaining += 1;
-        }
-    });
-
-    taskSummary.textContent = remaining === 0
-        ? "Đã hoàn thành tất cả công việc!"
-        : "Còn " + remaining + " việc chưa hoàn thành";
+// Đếm và hiển thị số việc chưa hoàn thành
+function capNhatChanTrang() {
+    const chuaXong = danhSachViec.filter(function (viec) {
+        return !viec.xong;
+    }).length;
+    chanTrang.textContent = "Còn " + chuaXong + " việc chưa hoàn thành";
 }
 
-// Tạo một dòng công việc mới
-function createTaskItem(name) {
-    const item = document.createElement("li");
-    item.className = "task-item";
+// Tạo một dòng <li> từ dữ liệu công việc
+function taoDongViec(viec, viTri) {
+    const dong = document.createElement("li");
+    dong.dataset.viTri = viTri;
+    if (viec.xong) {
+        dong.classList.add("done");
+    }
 
-    const checkbox = document.createElement("input");
-    checkbox.type = "checkbox";
-    checkbox.className = "task-checkbox";
-    checkbox.setAttribute("aria-label", "Đánh dấu hoàn thành: " + name);
+    const oKiem = document.createElement("input");
+    oKiem.type = "checkbox";
+    oKiem.className = "o-kiem";
+    oKiem.checked = viec.xong;
+    oKiem.setAttribute("aria-label", "Đánh dấu hoàn thành: " + viec.ten);
 
-    const nameEl = document.createElement("span");
-    nameEl.className = "task-name";
-    nameEl.textContent = name;
+    const tenViec = document.createElement("span");
+    tenViec.className = "ten-viec";
+    tenViec.textContent = viec.ten;
 
-    const deleteButton = document.createElement("button");
-    deleteButton.type = "button";
-    deleteButton.className = "delete-button";
-    deleteButton.textContent = "Xóa";
+    const nutXoa = document.createElement("button");
+    nutXoa.type = "button";
+    nutXoa.className = "nut-xoa";
+    nutXoa.textContent = "Xoá";
+    nutXoa.setAttribute("aria-label", "Xoá việc: " + viec.ten);
 
-    item.appendChild(checkbox);
-    item.appendChild(nameEl);
-    item.appendChild(deleteButton);
-    return item;
+    dong.appendChild(oKiem);
+    dong.appendChild(tenViec);
+    dong.appendChild(nutXoa);
+    return dong;
+}
+
+// Vẽ lại toàn bộ danh sách từ mảng trạng thái
+function veDanhSach() {
+    danhSach.innerHTML = "";
+    danhSachViec.forEach(function (viec, viTri) {
+        danhSach.appendChild(taoDongViec(viec, viTri));
+    });
+    capNhatChanTrang();
+}
+
+// Đổi trạng thái hoàn thành của một việc
+function doiTrangThai(viTri) {
+    const viec = danhSachViec[viTri];
+    viec.xong = !viec.xong;
+
+    const dong = danhSach.querySelector('li[data-vi-tri="' + viTri + '"]');
+    if (dong) {
+        dong.classList.toggle("done", viec.xong);
+        dong.querySelector(".o-kiem").checked = viec.xong;
+    }
+    capNhatChanTrang();
 }
 
 // Thêm việc mới khi gửi form (bấm nút Thêm hoặc nhấn Enter)
-addForm.addEventListener("submit", function (event) {
+formViec.addEventListener("submit", function (event) {
     event.preventDefault();
 
-    const name = newTaskInput.value.trim();
-    if (name === "") {
-        newTaskInput.focus();
+    const ten = oNhap.value.trim();
+    if (ten === "") {
+        oNhap.focus();
         return;
     }
 
-    taskList.appendChild(createTaskItem(name));
-    newTaskInput.value = "";
-    newTaskInput.focus();
-    updateSummary();
+    danhSachViec.push({ ten: ten, xong: false });
+    veDanhSach();
+    oNhap.value = "";
+    oNhap.focus();
 });
 
-// Bật / tắt trạng thái hoàn thành và xóa công việc
-taskList.addEventListener("click", function (event) {
-    const item = event.target.closest(".task-item");
-    if (!item) {
+// Ủy quyền sự kiện: bấm vào dòng để đổi trạng thái, bấm Xoá để xóa
+danhSach.addEventListener("click", function (event) {
+    const dong = event.target.closest("li");
+    if (!dong) {
         return;
     }
 
-    if (event.target.closest(".delete-button")) {
-        item.remove();
-        updateSummary();
+    const viTri = Number(dong.dataset.viTri);
+
+    if (event.target.closest(".nut-xoa")) {
+        danhSachViec.splice(viTri, 1);
+        veDanhSach();
         return;
     }
 
-    // Bấm vào dòng hoặc vào ô vuông đều đổi trạng thái
-    const checkbox = item.querySelector(".task-checkbox");
-    if (event.target.classList.contains("task-checkbox")) {
-        item.classList.toggle("is-done", checkbox.checked);
-    } else {
-        checkbox.checked = !checkbox.checked;
-        item.classList.toggle("is-done", checkbox.checked);
+    // Ô vuông tự đổi trạng thái qua sự kiện change, tránh đổi hai lần
+    if (event.target.classList.contains("o-kiem")) {
+        return;
     }
-    updateSummary();
+
+    doiTrangThai(viTri);
 });
 
-updateSummary();
+// Đồng bộ trạng thái khi người dùng bấm trực tiếp vào ô vuông
+danhSach.addEventListener("change", function (event) {
+    if (!event.target.classList.contains("o-kiem")) {
+        return;
+    }
+
+    const dong = event.target.closest("li");
+    const viTri = Number(dong.dataset.viTri);
+    const viec = danhSachViec[viTri];
+
+    viec.xong = event.target.checked;
+    dong.classList.toggle("done", viec.xong);
+    capNhatChanTrang();
+});
+
+veDanhSach();
