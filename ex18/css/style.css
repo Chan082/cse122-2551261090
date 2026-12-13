@@ -1,0 +1,130 @@
+:root {
+    --cam-dam: #E65100;
+    --xanh-la: #2E7D32;
+    --xanh-nhat: #F4FBF4;
+    --chu: #3B3B3B;
+    --nen-bao: #FEFDFA;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 24px 16px;
+    background-color: #FFFFFF;
+    color: var(--chu);
+    font-family: Georgia, "Times New Roman", serif;
+    line-height: 1.6;
+}
+
+.baibao {
+    width: 760px;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 24px;
+    background-color: var(--nen-bao);
+}
+
+h1 {
+    margin: 0 0 18px;
+    color: var(--cam-dam);
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+h1 span {
+    display: block;
+    margin-top: 4px;
+    font-size: 0.6em;
+    font-weight: 400;
+}
+
+.cot-bai,
+.cotbai {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.cot-bai p,
+.cotbai p {
+    margin: 0 0 16px;
+    font-size: 16px;
+    line-height: 1.65;
+    text-align: justify;
+}
+
+.cot-bai p:first-of-type::first-letter,
+.cotbai p:first-of-type::first-letter {
+    float: left;
+    margin: 4px 8px 0 0;
+    color: var(--cam-dam);
+    font-size: 3rem;
+    font-weight: 700;
+    line-height: 0.9;
+}
+
+.cot-phai img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+
+.hop-phu {
+    margin-top: 20px;
+    padding: 16px 20px;
+    background-color: var(--xanh-nhat);
+    border: 2px solid var(--xanh-la);
+    border-radius: 8px;
+}
+
+.hop-phu h2 {
+    margin: 0 0 10px;
+    color: var(--xanh-la);
+    font-size: 20px;
+    font-style: italic;
+    font-weight: 700;
+}
+
+.hop-phu ul {
+    margin: 0;
+    padding-left: 20px;
+    columns: 2;
+    column-gap: 24px;
+}
+
+.hop-phu li {
+    margin: 0 0 6px;
+    font-size: 15px;
+    line-height: 1.5;
+    break-inside: avoid;
+}
+
+@media (max-width: 640px) {
+    body {
+        padding: 16px 10px;
+    }
+
+    .baibao {
+        padding: 18px;
+    }
+
+    .cot-bai,
+    .cotbai {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    h1 {
+        font-size: 26px;
+    }
+
+    .hop-phu ul {
+        columns: 1;
+    }
+}
