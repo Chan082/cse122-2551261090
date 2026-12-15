@@ -2,7 +2,7 @@
 
 ## Description (Mô tả)
 
-Trang giới thiệu **6 kỳ quan thiên nhiên Việt Nam** dưới dạng lưới 3 cột. Toàn bộ thẻ được kết xuất từ một mảng đối tượng trong JavaScript, mỗi thẻ gồm ảnh, tiêu đề đánh số 1–6 và mô tả ngắn: Vịnh Hạ Long, Hang Sơn Đoòng, Thác Bản Giốc, Fansipan, Đồng bằng sông Cửu Long và Động Phong Nha.
+Trang giới thiệu **6 kỳ quan thiên nhiên Việt Nam** bằng lưới 3 cột. Phần đầu là thẻ `<header>` với tiêu đề vàng trên nền xanh lá, tiếp theo là đoạn dẫn nhập `p.dannhap` và khối lưới `div.luoiky-quan` chứa 6 thẻ kỳ quan. Nội dung 6 thẻ được kết xuất từ mảng đối tượng trong JavaScript (`js/script.js`), mỗi thẻ gồm ảnh, tên kỳ quan đánh số 1–6 và mô tả ngắn: Vịnh Hạ Long, Hang Sơn Đoòng, Thác Bản Giốc, Fansipan, Đồng bằng sông Cửu Long, Động Phong Nha.
 
 ## Demo (Ảnh chụp giao diện)
 
@@ -30,19 +30,31 @@ ex14/
 
 ## Techniques (Kỹ thuật chính)
 
-- `header` nền xanh lá `#2E7D32`, tiêu đề vàng `#FFEB3B`, căn giữa; `header` là con trực tiếp của `body`.
-- Đoạn dẫn nhập in nghiêng, màu `#1b5e20`, `padding: 14px 24px`, có đường kẻ dưới `#e0e6df`.
-- `CSS Grid` với `grid-template-columns: repeat(3, 1fr)`, `gap: 18px`, `padding: 20px 24px`.
-- Kết xuất giao diện từ mảng dữ liệu: mảng `wonders` gồm 6 đối tượng `{ name, image, description }`, hàm `createWonderCard()` tạo từng `article` rồi gắn vào lưới bằng `forEach`.
-- Thẻ `article` viền `#e0e6df`, bo góc 8px; ảnh `height: 150px; object-fit: cover` và có viền dưới xanh `3px solid #2E7D32`.
-- Mỗi ảnh nằm trong `figure` có `tabindex="0"` và `aria-label`; `figure:focus-within` hiện viền xanh `#38bdf8` khi điều hướng bằng bàn phím.
-- Ba ảnh đầu tải ngay (`loading="eager"`), ba ảnh cuối tải lười (`loading="lazy"`); ảnh có `width`, `height`, `decoding="async"`.
-- Responsive: 2 cột ở màn hình vừa, 1 cột ở điện thoại.
-- Class/ID đặt tên tiếng Anh; `footer` hiển thị tên và năm học.
+- **Dải tiêu đề** (`<header>`): nền `#2E7D32`, chữ tiêu đề `#FFEB3B`, `text-align: center; padding: 18px;`.
+- **Đoạn dẫn nhập** (`<p class="dannhap">`): chữ `#1b5e20`, `border-bottom: 1px solid #e0e6df`, `font-style: italic`, `padding: 14px 24px`.
+- **Lưới 6 kỳ quan** (`<div class="luoiky-quan">`): `display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; padding: 20px 24px;`.
+- **Thẻ kỳ quan** (`<article class="the">`, tạo bởi JS): viền `1px solid #e0e6df`, bo góc `8px`, nền trắng, `overflow: hidden`.
+- **Ảnh** trong mỗi thẻ (`.wonder-figure img`): `width: 100%; height: 150px; object-fit: cover;` và `border-bottom: 3px solid #2E7D32;`.
+- **Render bằng JavaScript**: mảng `wonders` (6 đối tượng `{ name, image, width, height, description }`) được duyệt bằng `forEach`, hàm `createWonderCard()` tạo `article.the` rồi gắn vào `.luoiky-quan`.
+- **Truy cập/UX nhỏ**: mỗi `figure` có `tabindex="0"` và `aria-label`; `figure:focus-within` có viền xanh `#38bdf8` khi điều hướng bàn phím; 3 ảnh đầu `loading="eager"`, 3 ảnh sau `loading="lazy"`, có `width/height/decoding`.
+- **Responsive**: `@media (max-width: 900px)` chuyển lưới 2 cột; `@media (max-width: 600px)` chuyển 1 cột và giảm padding.
+- **Footer**: hiển thị tên và MSSV `Đặng Phương Trang · MSSV 2551261090 · 2026`.
+
+## Đối chiếu với yêu cầu
+
+| Yêu cầu | Hiện thực trong bài |
+| --- | --- |
+| Dải tiêu đề `<header>`: nền `#2E7D32`, chữ `#FFEB3B`, `text-align:center; padding:18px` | `header` / `header h1` trong `index.html` và `css/style.css` |
+| Đoạn dẫn nhập `<p class="dannhap">`: chữ `#1b5e20`, viền dưới `#e0e6df`, `font-style:italic; padding:14px 24px` | `<p class="dannhap">` + rule `.dannhap` |
+| Lưới 6 kỳ quan `<div class="luoiky-quan">`: 3 cột `repeat(3, 1fr)`, `gap: 18px`, `padding: 20px 24px` | `<div class="luoiky-quan">` + rule `.luoiky-quan` |
+| Mỗi thẻ kỳ quan `<article class="the">`: viền `1px solid #e0e6df`, bo góc `8px` | JS tạo `article.className = "the"`; rule `.the` |
+| Ảnh có `border-bottom: 3px solid #2E7D32` | `.wonder-figure img { border-bottom: 3px solid #2E7D32; }` |
 
 ## Usage (Cách chạy)
 
-Mở file `index.html` bằng trình duyệt hiện đại. Ảnh nằm trong thư mục `images/`, không cần cài thêm thư viện.
+1. Mở thư mục `ex14/`.
+2. Mở file `index.html` bằng trình duyệt hiện đại (Chrome, Edge, Firefox).
+3. Cần giữ nguyên các thư mục `css/`, `js/`, `images/` để trang hiển thị đúng.
 
 ## Author / Contact (Tác giả / Liên hệ)
 
