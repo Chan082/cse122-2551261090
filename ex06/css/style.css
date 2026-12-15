@@ -5,7 +5,6 @@
     --row-alt: #FDF8EF;
     --line: #E0D6C2;
     --text: #222222;
-    --shadow: rgba(0, 0, 0, 0.08);
 }
 
 * {
@@ -56,7 +55,6 @@ table {
     width: 100%;
     background-color: var(--white);
     border-collapse: collapse;
-    box-shadow: 0 8px 20px var(--shadow);
 }
 
 caption.chi-doc {
