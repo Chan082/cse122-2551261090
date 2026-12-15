@@ -44,12 +44,12 @@ const wonders = [
     }
 ];
 
-const grid = document.querySelector(".wonders-grid");
+const grid = document.querySelector(".luoiky-quan");
 
 // Tạo một thẻ <article> hoàn chỉnh từ dữ liệu của một kỳ quan
 function createWonderCard(wonder, index) {
     const article = document.createElement("article");
-    article.className = "wonder";
+    article.className = "the";
 
     const figure = document.createElement("figure");
     figure.className = "wonder-figure";
