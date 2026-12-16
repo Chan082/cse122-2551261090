@@ -17,30 +17,33 @@
             <div class="ket-qua" id="ketQua" aria-live="polite">0</div>
         </div>
 
-        <div class="ban-phim" id="banPhim">
-            <button type="button" class="nut nut-xoa" data-value="C">C</button>
-            <button type="button" class="nut nut-toan-tu" data-value="paren" aria-label="Dấu ngoặc">( )</button>
-            <button type="button" class="nut nut-toan-tu" data-value="%">%</button>
-            <button type="button" class="nut nut-toan-tu" data-value="÷">÷</button>
+        <div class="ban-phim" id="banPhim" role="group" aria-label="Bàn phím máy tính">
+            <button type="button" class="nut nut-xoa" data-value="C" aria-label="Xóa">C</button>
+            <div class="nut-cap">
+                <button type="button" class="nut nut-toan-tu" data-value="(" aria-label="Mở ngoặc">(</button>
+                <button type="button" class="nut nut-toan-tu" data-value=")" aria-label="Đóng ngoặc">)</button>
+            </div>
+            <button type="button" class="nut nut-toan-tu" data-value="%" aria-label="Phần trăm">%</button>
+            <button type="button" class="nut nut-toan-tu" data-value="÷" aria-label="Chia">÷</button>
 
             <button type="button" class="nut" data-value="7">7</button>
             <button type="button" class="nut" data-value="8">8</button>
             <button type="button" class="nut" data-value="9">9</button>
-            <button type="button" class="nut nut-toan-tu" data-value="×">×</button>
+            <button type="button" class="nut nut-toan-tu" data-value="×" aria-label="Nhân">×</button>
 
             <button type="button" class="nut" data-value="4">4</button>
             <button type="button" class="nut" data-value="5">5</button>
             <button type="button" class="nut" data-value="6">6</button>
-            <button type="button" class="nut nut-toan-tu" data-value="−">−</button>
+            <button type="button" class="nut nut-toan-tu" data-value="−" aria-label="Trừ">−</button>
 
             <button type="button" class="nut" data-value="1">1</button>
             <button type="button" class="nut" data-value="2">2</button>
             <button type="button" class="nut" data-value="3">3</button>
-            <button type="button" class="nut nut-toan-tu" data-value="+">+</button>
+            <button type="button" class="nut nut-toan-tu" data-value="+" aria-label="Cộng">+</button>
 
             <button type="button" class="nut nut-khong" data-value="0">0</button>
-            <button type="button" class="nut" data-value=".">.</button>
-            <button type="button" class="nut nut-bang" data-value="=">=</button>
+            <button type="button" class="nut" data-value="." aria-label="Dấu thập phân">.</button>
+            <button type="button" class="nut nut-bang" data-value="=" aria-label="Tính">=</button>
         </div>
     </main>
 
