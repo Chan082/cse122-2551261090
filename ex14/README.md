@@ -24,6 +24,8 @@ ex14/
 │   ├── 4-fansipan.jpg
 │   ├── 5-mekong.jpg
 │   └── 6-phong-nha.jpg
+├── .gitignore
+├── package.json
 ├── preview.png
 └── README.md
 ```
@@ -36,25 +38,36 @@ ex14/
 - **Thẻ kỳ quan** (`<article class="the">`, tạo bởi JS): viền `1px solid #e0e6df`, bo góc `8px`, nền trắng, `overflow: hidden`.
 - **Ảnh** trong mỗi thẻ (`.wonder-figure img`): `width: 100%; height: 150px; object-fit: cover;` và `border-bottom: 3px solid #2E7D32;`.
 - **Render bằng JavaScript**: mảng `wonders` (6 đối tượng `{ name, image, width, height, description }`) được duyệt bằng `forEach`, hàm `createWonderCard()` tạo `article.the` rồi gắn vào `.luoiky-quan`.
-- **Truy cập/UX nhỏ**: mỗi `figure` có `tabindex="0"` và `aria-label`; `figure:focus-within` có viền xanh `#38bdf8` khi điều hướng bàn phím; 3 ảnh đầu `loading="eager"`, 3 ảnh sau `loading="lazy"`, có `width/height/decoding`.
+- **Design tokens (CSS variables)**: màu sắc khai báo trong `:root` và dùng nhất quán qua `var(--green)`, `var(--yellow)`, `var(--green-dark)`, `var(--border)`, `var(--white)`...
+- **Tương tác/UX**: thẻ `.the` có hiệu ứng hover (`box-shadow`, `transform`); lưới có `role="list"` và mỗi thẻ có `role="listitem"`; 3 ảnh đầu `loading="eager"`, 3 ảnh sau `loading="lazy"`, có `width/height/decoding`, `alt` mô tả ảnh.
 - **Responsive**: `@media (max-width: 900px)` chuyển lưới 2 cột; `@media (max-width: 600px)` chuyển 1 cột và giảm padding.
+- **Dark mode**: hỗ trợ `@media (prefers-color-scheme: dark)` bằng cách ghi đè biến CSS.
+- **Script**: nạp `js/script.js` với thuộc tính `defer`.
 - **Footer**: hiển thị tên và MSSV `Đặng Phương Trang · MSSV 2551261090 · 2026`.
 
 ## Đối chiếu với yêu cầu
 
 | Yêu cầu | Hiện thực trong bài |
 | --- | --- |
-| Dải tiêu đề `<header>`: nền `#2E7D32`, chữ `#FFEB3B`, `text-align:center; padding:18px` | `header` / `header h1` trong `index.html` và `css/style.css` |
-| Đoạn dẫn nhập `<p class="dannhap">`: chữ `#1b5e20`, viền dưới `#e0e6df`, `font-style:italic; padding:14px 24px` | `<p class="dannhap">` + rule `.dannhap` |
-| Lưới 6 kỳ quan `<div class="luoiky-quan">`: 3 cột `repeat(3, 1fr)`, `gap: 18px`, `padding: 20px 24px` | `<div class="luoiky-quan">` + rule `.luoiky-quan` |
-| Mỗi thẻ kỳ quan `<article class="the">`: viền `1px solid #e0e6df`, bo góc `8px` | JS tạo `article.className = "the"`; rule `.the` |
-| Ảnh có `border-bottom: 3px solid #2E7D32` | `.wonder-figure img { border-bottom: 3px solid #2E7D32; }` |
+| Dải tiêu đề `<header>`: nền `#2E7D32`, chữ `#FFEB3B`, `text-align:center; padding:18px` | `header` dùng `background-color: var(--green)` (`#2E7D32`), `header h1` dùng `color: var(--yellow)` (`#FFEB3B`), `text-align:center; padding:18px` |
+| Đoạn dẫn nhập `<p class="dannhap">`: chữ `#1b5e20`, viền dưới `#e0e6df`, `font-style:italic; padding:14px 24px` | `<p class="dannhap">` + `.dannhap` dùng biến `--green-dark`/`--border` với giá trị tương ứng |
+| Lưới 6 kỳ quan `<div class="luoiky-quan">`: 3 cột `repeat(3, 1fr)`, `gap: 18px`, `padding: 20px 24px` | `<div class="luoiky-quan" role="list">` + rule `.luoiky-quan` |
+| Mỗi thẻ kỳ quan `<article class="the">`: viền `1px solid #e0e6df`, bo góc `8px` | JS tạo `article.className = "the"`; rule `.the` dùng `var(--border)` |
+| Ảnh có `border-bottom: 3px solid #2E7D32` | `.wonder-figure img { border-bottom: 3px solid var(--green); }` |
 
 ## Usage (Cách chạy)
 
-1. Mở thư mục `ex14/`.
-2. Mở file `index.html` bằng trình duyệt hiện đại (Chrome, Edge, Firefox).
-3. Cần giữ nguyên các thư mục `css/`, `js/`, `images/` để trang hiển thị đúng.
+Mở trực tiếp file `index.html` bằng trình duyệt hiện đại (Chrome, Edge, Firefox).
+
+Hoặc chạy local server:
+
+```bash
+git clone <repo-url>
+cd cse122-2551261090/ex14
+python -m http.server 8000
+```
+
+Sau đó mở `http://localhost:8000`.
 
 ## Author / Contact (Tác giả / Liên hệ)
 
