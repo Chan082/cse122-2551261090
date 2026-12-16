@@ -14,11 +14,20 @@
         </header>
 
         <form class="thanh-nhap" id="form-viec">
-            <input type="text" id="o-nhap" placeholder="Nhập việc cần làm..." aria-label="Tên việc cần làm" autocomplete="off">
+            <label class="sr-only" for="o-nhap">Tên việc cần làm</label>
+            <input type="text" id="o-nhap" placeholder="Nhập việc cần làm..." autocomplete="off">
             <button type="submit">Thêm</button>
         </form>
+        <p class="loi-nhap" id="loi-nhap" role="status" aria-live="polite"></p>
+
+        <div class="bo-loc" role="group" aria-label="Lọc công việc">
+            <button type="button" class="nut-loc dang-chon" data-loc="tat-ca" aria-pressed="true">Tất cả</button>
+            <button type="button" class="nut-loc" data-loc="chua-xong" aria-pressed="false">Chưa xong</button>
+            <button type="button" class="nut-loc" data-loc="da-xong" aria-pressed="false">Đã xong</button>
+        </div>
 
         <ul class="danh-sach" id="danh-sach" aria-label="Danh sách công việc"></ul>
+        <p class="trong" id="trong">Chưa có việc nào. Hãy thêm việc mới ở phía trên.</p>
 
         <footer class="chan-trang" id="chan-trang" role="status" aria-live="polite">Còn 0 việc chưa hoàn thành</footer>
     </article>
