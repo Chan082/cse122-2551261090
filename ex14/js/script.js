@@ -47,18 +47,17 @@ const wonders = [
 const grid = document.querySelector(".luoiky-quan");
 
 // Tạo một thẻ <article> hoàn chỉnh từ dữ liệu của một kỳ quan
-function createWonderCard(wonder, index) {
+const createWonderCard = (wonder, index) => {
     const article = document.createElement("article");
     article.className = "the";
+    article.setAttribute("role", "listitem");
 
     const figure = document.createElement("figure");
     figure.className = "wonder-figure";
-    figure.tabIndex = 0;
-    figure.setAttribute("aria-label", "Ảnh " + wonder.name);
 
     const image = document.createElement("img");
     image.src = wonder.image;
-    image.alt = wonder.name;
+    image.alt = `Ảnh ${wonder.name}`;
     image.width = wonder.width;
     image.height = wonder.height;
     image.loading = index < 3 ? "eager" : "lazy";
@@ -69,19 +68,17 @@ function createWonderCard(wonder, index) {
     info.className = "wonder-info";
 
     const title = document.createElement("h2");
-    title.textContent = (index + 1) + ". " + wonder.name;
+    title.textContent = `${index + 1}. ${wonder.name}`;
 
     const description = document.createElement("p");
     description.textContent = wonder.description;
 
-    info.appendChild(title);
-    info.appendChild(description);
-    article.appendChild(figure);
-    article.appendChild(info);
+    info.append(title, description);
+    article.append(figure, info);
     return article;
-}
+};
 
 // Duyệt mảng dữ liệu và gắn từng thẻ vào lưới
-wonders.forEach(function (wonder, index) {
-    grid.appendChild(createWonderCard(wonder, index));
+wonders.forEach((wonder, index) => {
+    grid.append(createWonderCard(wonder, index));
 });
