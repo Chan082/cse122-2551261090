@@ -1,0 +1,11 @@
+{
+  "name": "ex14-vietnam-natural-wonders",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bài 14 - 6 kỳ quan thiên nhiên Việt Nam (CSE122)",
+  "scripts": {
+    "start": "python -m http.server 8000"
+  },
+  "author": "Đặng Phương Trang (2551261090)",
+  "license": "UNLICENSED"
+}
