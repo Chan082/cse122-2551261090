@@ -2,6 +2,9 @@
     --tim: #6D28D9;
     --tim-nhat: #EDE9FE;
     --tim-rat-nhat: #FAF5FF;
+    --tim-mo: rgba(109, 40, 217, 0.15);
+    --vien-input: #DDD6FE;
+    --vien-o-kiem: #CBD5E1;
     --chu: #1F2937;
     --chu-xam: #9CA3AF;
     --xoa-nen: #FDE2E2;
@@ -63,7 +66,7 @@ body {
     flex: 1;
     min-width: 0;
     padding: 10px 14px;
-    border: 1px solid #DDD6FE;
+    border: 1px solid var(--vien-input);
     border-radius: 8px;
     background-color: var(--trang);
     color: var(--chu);
@@ -75,7 +78,7 @@ body {
 
 .thanh-nhap input:focus {
     border-color: var(--tim);
-    box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.15);
+    box-shadow: 0 0 0 3px var(--tim-mo);
 }
 
 .thanh-nhap button {
@@ -93,6 +96,12 @@ body {
 
 .thanh-nhap button:hover {
     filter: brightness(1.12);
+}
+
+.thanh-nhap button:focus-visible,
+.nut-xoa:focus-visible {
+    outline: 2px solid var(--tim);
+    outline-offset: 2px;
 }
 
 .danh-sach {
@@ -124,13 +133,14 @@ body {
     flex: 0 0 auto;
     display: grid;
     place-content: center;
-    border: 2px solid #CBD5E1;
+    border: 2px solid var(--vien-o-kiem);
     border-radius: 5px;
     background-color: var(--trang);
     cursor: pointer;
     transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
+.danh-sach li.done .o-kiem,
 .o-kiem:checked {
     background-color: var(--tim);
     border-color: var(--tim);
