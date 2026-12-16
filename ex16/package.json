@@ -1,0 +1,9 @@
+{
+  "name": "cse122-ex16-todo-list",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bai 16 - Danh sach viec can lam (CSE122)",
+  "scripts": {
+    "start": "npx serve ."
+  }
+}
