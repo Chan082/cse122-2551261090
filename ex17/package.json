@@ -1,0 +1,9 @@
+{
+  "name": "cse122-ex17-register-form",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bai 17 - Dang ky tai khoan (CSE122)",
+  "scripts": {
+    "start": "npx serve ."
+  }
+}
