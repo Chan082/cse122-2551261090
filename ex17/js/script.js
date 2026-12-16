@@ -9,7 +9,7 @@ const xacNhan = document.getElementById("xac-nhan");
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-function kiemTraHoTen(value) {
+const kiemTraHoTen = (value) => {
     const ten = value.trim();
     if (ten === "") {
         return { ok: false, thongDiep: "Họ và tên không được để trống" };
@@ -18,20 +18,45 @@ function kiemTraHoTen(value) {
         return { ok: false, thongDiep: "Họ và tên phải có ít nhất 2 ký tự" };
     }
     return { ok: true, thongDiep: "Hợp lệ" };
-}
+};
 
-function kiemTraEmail(value) {
+const kiemTraEmail = (value) => {
     const mail = value.trim();
     if (mail === "") {
         return { ok: false, thongDiep: "Email không hợp lệ (không được để trống)" };
+    }
+    if (/\s/.test(mail)) {
+        return { ok: false, thongDiep: "Email không hợp lệ (không được chứa khoảng trắng)" };
+    }
+    if (!mail.includes("@")) {
+        return { ok: false, thongDiep: "Email không hợp lệ (thiếu ký tự @)" };
+    }
+
+    const parts = mail.split("@");
+    if (parts.length > 2) {
+        return { ok: false, thongDiep: "Email không hợp lệ (chỉ được có một ký tự @)" };
+    }
+
+    const [local, domain] = parts;
+    if (local === "") {
+        return { ok: false, thongDiep: "Email không hợp lệ (thiếu tên người dùng)" };
+    }
+    if (domain === "") {
+        return { ok: false, thongDiep: "Email không hợp lệ (thiếu tên miền)" };
+    }
+    if (!domain.includes(".")) {
+        return { ok: false, thongDiep: "Email không hợp lệ (tên miền thiếu dấu chấm)" };
+    }
+    if (domain.startsWith(".") || domain.endsWith(".")) {
+        return { ok: false, thongDiep: "Email không hợp lệ (tên miền không đúng)" };
     }
     if (!EMAIL_REGEX.test(mail)) {
         return { ok: false, thongDiep: "Email không hợp lệ (sai định dạng)" };
     }
     return { ok: true, thongDiep: "Hợp lệ" };
-}
+};
 
-function kiemTraMatKhau(value) {
+const kiemTraMatKhau = (value) => {
     if (value === "") {
         return { ok: false, thongDiep: "Mật khẩu không được để trống" };
     }
@@ -39,9 +64,9 @@ function kiemTraMatKhau(value) {
         return { ok: false, thongDiep: "Mật khẩu phải có ít nhất 6 ký tự" };
     }
     return { ok: true, thongDiep: "Hợp lệ" };
-}
+};
 
-function kiemTraXacNhan(value) {
+const kiemTraXacNhan = (value) => {
     if (value === "") {
         return { ok: false, thongDiep: "Vui lòng xác nhận mật khẩu" };
     }
@@ -49,9 +74,9 @@ function kiemTraXacNhan(value) {
         return { ok: false, thongDiep: "Mật khẩu xác nhận không khớp" };
     }
     return { ok: true, thongDiep: "Hợp lệ" };
-}
+};
 
-// Mỗi trường gồm ô nhập, dòng thông báo và hàm kiểm tra riêng
+// Mỗi trường gồm ô nhập, dòng thông báo và hàm kiểm tra riêng.
 const cacTruong = [
     { input: hoTen, tb: document.getElementById("tb-ho-ten"), kiemTra: kiemTraHoTen },
     { input: email, tb: document.getElementById("tb-email"), kiemTra: kiemTraEmail },
@@ -59,8 +84,8 @@ const cacTruong = [
     { input: xacNhan, tb: document.getElementById("tb-xac-nhan"), kiemTra: kiemTraXacNhan }
 ];
 
-// Cập nhật viền/nền ô nhập và dòng thông báo theo kết quả kiểm tra
-function capNhatTruong(truong) {
+// Cập nhật viền/nền ô nhập và dòng thông báo theo kết quả kiểm tra.
+const capNhatTruong = (truong) => {
     const ketQua = truong.kiemTra(truong.input.value);
 
     truong.input.classList.toggle("loi", !ketQua.ok);
@@ -69,27 +94,21 @@ function capNhatTruong(truong) {
 
     truong.tb.classList.toggle("loi", !ketQua.ok);
     truong.tb.classList.toggle("ok", ketQua.ok);
-    truong.tb.textContent = (ketQua.ok ? "✓ " : "✗ ") + ketQua.thongDiep;
+    truong.tb.textContent = `${ketQua.ok ? "✓" : "✗"} ${ketQua.thongDiep}`;
 
     return ketQua.ok;
-}
+};
 
-function kiemTraTatCa() {
-    let hopLe = true;
-    cacTruong.forEach(function (truong) {
-        if (!capNhatTruong(truong)) {
-            hopLe = false;
-        }
-    });
-    return hopLe;
-}
+const kiemTraTatCa = () => cacTruong
+    .map((truong) => capNhatTruong(truong))
+    .every((ok) => ok);
 
-// Kiểm tra ngay khi người dùng gõ (input event)
-cacTruong.forEach(function (truong) {
-    truong.input.addEventListener("input", function () {
+// Kiểm tra ngay khi người dùng gõ (input event).
+cacTruong.forEach((truong) => {
+    truong.input.addEventListener("input", () => {
         capNhatTruong(truong);
 
-        // Đổi mật khẩu thì kiểm tra lại ô xác nhận
+        // Đổi mật khẩu thì kiểm tra lại ô xác nhận.
         if (truong.input === matKhau && xacNhan.value !== "") {
             capNhatTruong(cacTruong[3]);
         }
@@ -98,15 +117,13 @@ cacTruong.forEach(function (truong) {
     });
 });
 
-// Kiểm tra toàn bộ khi bấm nút Đăng ký
-thedk.addEventListener("submit", function (event) {
+// Kiểm tra toàn bộ khi bấm nút Đăng ký.
+thedk.addEventListener("submit", (event) => {
     event.preventDefault();
 
     if (!kiemTraTatCa()) {
         thongBao.classList.remove("hien");
-        const oLoi = cacTruong.find(function (truong) {
-            return !truong.kiemTra(truong.input.value).ok;
-        });
+        const oLoi = cacTruong.find((truong) => !truong.kiemTra(truong.input.value).ok);
         if (oLoi) {
             oLoi.input.focus();
         }
