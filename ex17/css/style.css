@@ -8,6 +8,7 @@
     --chu: #374151;
     --chu-mo: #6B7280;
     --trang: #FFFFFF;
+    --vien-mac-dinh: #D1D5DB;
 }
 
 * {
@@ -75,7 +76,7 @@ body {
     display: block;
     width: 100%;
     padding: 10px 12px;
-    border: 2px solid #D1D5DB;
+    border: 2px solid var(--vien-mac-dinh);
     border-radius: 8px;
     background-color: var(--trang);
     color: var(--chu);
@@ -149,6 +150,12 @@ body {
 
 .thong-bao.hien {
     display: block;
+}
+
+.thedk button[type="submit"]:focus-visible,
+.nhom-o input:focus-visible {
+    outline: 2px solid var(--cam-dam);
+    outline-offset: 2px;
 }
 
 .page-footer {
