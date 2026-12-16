@@ -177,6 +177,7 @@ function evaluate() {
 
     // % = phần trăm: 50% -> (50/100)
     safe = safe.replace(/(\d+(?:\.\d+)?)%/g, "($1/100)");
+    safe = safe.replace(/\)%/g, ")/100");
 
     try {
         const value = Function('"use strict"; return (' + safe + ");")();
