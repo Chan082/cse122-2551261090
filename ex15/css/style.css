@@ -10,6 +10,7 @@
     --trang: #FFFFFF;
     --nen-trang: #E5E7EB;
     --chu-mo: #6B7280;
+    --focus: #93C5FD;
 }
 
 * {
@@ -109,7 +110,7 @@ body {
 }
 
 .nut:focus-visible {
-    outline: 2px solid #93C5FD;
+    outline: 2px solid var(--focus);
     outline-offset: 2px;
 }
 
@@ -166,5 +167,16 @@ body {
     .nut {
         height: 52px;
         font-size: 18px;
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --nen-trang: #0f172a;
+        --chu-mo: #94a3b8;
+    }
+
+    .page-header h1 {
+        color: #f3f4f6;
     }
 }
