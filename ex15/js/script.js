@@ -1,300 +1,356 @@
-// Bài 15 - Máy tính bỏ túi: lắng nghe sự kiện bấm phím và tính biểu thức an toàn
+// Bài 15 - Máy tính bỏ túi: tokenizer + parser tường minh, không thực thi mã động
 const expressionEl = document.getElementById("phepTinh");
 const resultEl = document.getElementById("ketQua");
 const keypad = document.getElementById("banPhim");
 
-const OPERATORS = "+−×÷%";
+const DISPLAY_TO_JS = { "−": "-", "×": "*", "÷": "/" };
+const OPERATORS = ["+", "−", "×", "÷", "%"];
+const TOKEN_PATTERN = /[0-9.]/;
+const NUMBER_PATTERN = /(\d*\.?\d*)$/;
 
-let expression = "";
-let result = "0";
-let lastValue = null;
-let justEvaluated = false;
-let hasError = false;
+const state = {
+    expression: "",
+    result: "0",
+    lastValue: null,
+    justEvaluated: false,
+    hasError: false
+};
 
-function render() {
-    expressionEl.textContent = expression;
-    resultEl.textContent = result;
-}
+const render = () => {
+    expressionEl.textContent = state.expression;
+    resultEl.textContent = state.result;
+    resultEl.classList.toggle("loi", state.hasError);
+};
 
-function lastChar() {
-    return expression.slice(-1);
-}
+const lastChar = () => state.expression.slice(-1);
+const isOperator = (char) => OPERATORS.includes(char);
+const countParens = (char) => state.expression
+    .split("")
+    .reduce((count, current) => count + (current === char ? 1 : 0), 0);
+const currentNumber = () => state.expression.match(NUMBER_PATTERN)?.[1] || "";
 
-function isOperator(char) {
-    return OPERATORS.indexOf(char) !== -1;
-}
+const beginNewExpression = () => {
+    state.expression = "";
+    state.result = "0";
+    state.lastValue = null;
+    state.justEvaluated = false;
+    state.hasError = false;
+};
 
-// Số đang nhập ở cuối biểu thức (dùng để chặn dấu chấm thứ hai)
-function currentNumber() {
-    const found = expression.match(/(\d*\.?\d*)$/);
-    return found ? found[1] : "";
-}
-
-function countParens(char) {
-    return (expression.match(new RegExp("\\" + char, "g")) || []).length;
-}
-
-function clearAll() {
-    expression = "";
-    result = "0";
-    lastValue = null;
-    justEvaluated = false;
-    hasError = false;
+const clearAll = () => {
+    beginNewExpression();
     render();
-}
+};
 
-function showError() {
-    result = "Lỗi";
-    lastValue = null;
-    justEvaluated = false;
-    hasError = true;
+const showError = () => {
+    state.result = "Lỗi";
+    state.lastValue = null;
+    state.justEvaluated = false;
+    state.hasError = true;
     render();
-}
+};
 
-// Chọn "(" hoặc ")" phù hợp với biểu thức hiện tại cho phím ( )
-function nextParen() {
-    if (justEvaluated) {
-        return "(";
+// Sau khi tính xong: toán tử tiếp tục từ kết quả, số/ngoặc bắt đầu biểu thức mới.
+const continueFromResult = () => {
+    if (state.hasError) {
+        beginNewExpression();
+        return;
     }
-    if (countParens("(") > countParens(")") && /[0-9.)%]$/.test(lastChar())) {
-        return ")";
+    if (state.justEvaluated) {
+        state.expression = String(state.lastValue);
+        state.result = "0";
+        state.lastValue = null;
+        state.justEvaluated = false;
     }
-    return "(";
-}
+};
 
-function addOperator(token) {
-    if (justEvaluated) {
-        expression = String(lastValue);
-        result = "0";
-        lastValue = null;
-        justEvaluated = false;
-    }
+const addOperator = (token) => {
+    continueFromResult();
 
-    if (expression === "") {
+    if (state.expression === "" || lastChar() === "(") {
         if (token === "−") {
-            expression = "−";
+            state.expression += token;
+            render();
         }
-        render();
         return;
     }
 
-    if (lastChar() === "(") {
-        if (token === "−") {
-            expression += token;
-            render();
-        }
+    // % là toán tử hậu tố, không bị thay thế bởi toán tử khác.
+    if (lastChar() === "%") {
+        state.expression += token;
+        render();
         return;
     }
 
     if (isOperator(lastChar())) {
-        // Cho phép 5×−2 nhưng không cho ++, ××, %...
-        if (token === "−" && (lastChar() === "×" || lastChar() === "÷")) {
-            expression += token;
-        } else {
-            expression = expression.slice(0, -1) + token;
-        }
+        // Dấu trừ đứng sau toán tử khác được hiểu là dấu âm: 5−−2 = 7.
+        state.expression += token === "−"
+            ? token
+            : state.expression.slice(0, -1) + token;
         render();
         return;
     }
 
-    expression += token;
+    state.expression += token;
     render();
-}
+};
 
-function addOpenParen() {
-    if (justEvaluated) {
-        expression = "";
-        result = "0";
-        lastValue = null;
-        justEvaluated = false;
+const addOpenParen = () => {
+    if (state.justEvaluated || state.hasError) {
+        beginNewExpression();
     }
-    // 3(2+1) -> 3×(2+1) cho dễ hiểu
+    // 3(2+1) -> 3×(2+1) để tránh phép nhân ngầm.
     if (/[0-9.)%]$/.test(lastChar())) {
-        expression += "×";
+        state.expression += "×";
     }
-    expression += "(";
+    state.expression += "(";
     render();
-}
+};
 
-function addCloseParen() {
-    if (justEvaluated) {
+const addCloseParen = () => {
+    if (state.justEvaluated || state.hasError) {
         return;
     }
     if (countParens("(") > countParens(")") && /[0-9.)%]$/.test(lastChar())) {
-        expression += ")";
+        state.expression += ")";
         render();
     }
-}
+};
 
-function addNumberToken(token) {
-    if (justEvaluated) {
-        expression = "";
-        result = "0";
-        lastValue = null;
-        justEvaluated = false;
+const addNumberToken = (token) => {
+    if (state.justEvaluated || state.hasError) {
+        beginNewExpression();
     }
-
     if (/[0-9.]$/.test(token) && (lastChar() === ")" || lastChar() === "%")) {
-        expression += "×";
+        state.expression += "×";
     }
 
     if (token === ".") {
         const number = currentNumber();
-        if (number.indexOf(".") !== -1) {
+        if (number.includes(".")) {
             return;
         }
         if (number === "") {
-            expression += "0.";
+            state.expression += "0.";
             render();
             return;
         }
     }
 
-    expression += token;
+    state.expression += token;
     render();
-}
+};
 
-function evaluate() {
-    if (expression === "") {
-        return;
-    }
+// Tách chuỗi hiển thị thành token. Mọi ký tự lạ đều bị từ chối.
+const tokenize = (input) => {
+    const tokens = [];
+    let number = "";
 
-    if (countParens("(") !== countParens(")")) {
-        showError();
-        return;
-    }
-
-    let safe = expression
-        .replace(/×/g, "*")
-        .replace(/÷/g, "/")
-        .replace(/−/g, "-");
-
-    // Chỉ cho phép chữ số, toán tử, dấu ngoặc, dấu chấm và % để tránh chèn mã lạ
-    if (!/^[0-9+\-*/().%\s]+$/.test(safe)) {
-        showError();
-        return;
-    }
-
-    // % = phần trăm: 50% -> (50/100)
-    safe = safe.replace(/(\d+(?:\.\d+)?)%/g, "($1/100)");
-    safe = safe.replace(/\)%/g, ")/100");
-
-    try {
-        const value = Function('"use strict"; return (' + safe + ");")();
-
-        if (typeof value !== "number" || !Number.isFinite(value)) {
-            showError();
+    const flushNumber = () => {
+        if (number === "") {
             return;
         }
+        const dotCount = number.split("").filter((char) => char === ".").length;
+        if (number === "." || dotCount > 1) {
+            throw new Error("Số không hợp lệ");
+        }
+        const value = Number(number);
+        if (!Number.isFinite(value)) {
+            throw new Error("Số không hợp lệ");
+        }
+        tokens.push({ type: "number", value });
+        number = "";
+    };
 
-        lastValue = Number(value.toFixed(10));
-        result = String(lastValue);
-        justEvaluated = true;
-        hasError = false;
-        render();
+    for (const char of input) {
+        if (TOKEN_PATTERN.test(char)) {
+            number += char;
+            continue;
+        }
+        flushNumber();
+
+        const token = DISPLAY_TO_JS[char] || char;
+        if (!"+-*/%()".includes(token)) {
+            throw new Error("Ký tự không hợp lệ");
+        }
+        tokens.push({ type: token });
+    }
+
+    flushNumber();
+    if (tokens.length === 0) {
+        throw new Error("Biểu thức rỗng");
+    }
+    return tokens;
+};
+
+// Recursive descent: số, dấu âm một ngôi, %, ×/÷, +/−, ngoặc.
+const parse = (tokens) => {
+    let index = 0;
+    const peek = () => tokens[index];
+    const consume = () => tokens[index++];
+
+    const parsePrimary = () => {
+        const token = peek();
+        if (!token) {
+            throw new Error("Thiếu toán hạng");
+        }
+        if (token.type === "number") {
+            return consume().value;
+        }
+        if (token.type === "+" || token.type === "-") {
+            const sign = consume().type;
+            const value = parsePrimary();
+            return sign === "-" ? -value : value;
+        }
+        if (token.type === "(") {
+            consume();
+            const value = parseExpression();
+            if (peek()?.type !== ")") {
+                throw new Error("Thiếu dấu ngoặc đóng");
+            }
+            consume();
+            return value;
+        }
+        throw new Error("Toán hạng không hợp lệ");
+    };
+
+    const parsePostfix = () => {
+        let value = parsePrimary();
+        while (peek()?.type === "%") {
+            consume();
+            value /= 100;
+        }
+        return value;
+    };
+
+    const parseTerm = () => {
+        let value = parsePostfix();
+        while (["*", "/"].includes(peek()?.type)) {
+            const operator = consume().type;
+            const right = parsePostfix();
+            if (operator === "/" && right === 0) {
+                throw new Error("Chia cho 0");
+            }
+            value = operator === "*" ? value * right : value / right;
+        }
+        return value;
+    };
+
+    const parseExpression = () => {
+        let value = parseTerm();
+        while (["+", "-"].includes(peek()?.type)) {
+            const operator = consume().type;
+            const right = parseTerm();
+            value = operator === "+" ? value + right : value - right;
+        }
+        return value;
+    };
+
+    const value = parseExpression();
+    if (index !== tokens.length) {
+        throw new Error("Biểu thức không hợp lệ");
+    }
+    return value;
+};
+
+const evaluate = () => {
+    if (state.expression === "") {
+        return;
+    }
+    try {
+        const value = parse(tokenize(state.expression));
+        if (!Number.isFinite(value)) {
+            throw new Error("Kết quả không hợp lệ");
+        }
+        state.lastValue = Number(value.toFixed(10));
+        state.result = String(state.lastValue);
+        state.justEvaluated = true;
+        state.hasError = false;
     } catch (error) {
         showError();
+        return;
     }
-}
+    render();
+};
 
-function addToken(token) {
+const addToken = (token) => {
     if (token === "C") {
         clearAll();
         return;
     }
-
-    // Sau khi báo lỗi, phím mới (trừ "=") sẽ bắt đầu biểu thức mới
-    if (hasError && token !== "=") {
-        expression = "";
-        result = "0";
-        lastValue = null;
-        justEvaluated = false;
-        hasError = false;
+    if (state.hasError && token !== "=") {
+        beginNewExpression();
     }
-
     if (token === "=") {
         evaluate();
         return;
     }
-
-    if (token === "paren") {
-        token = nextParen();
-    }
-
     if (isOperator(token)) {
         addOperator(token);
         return;
     }
-
     if (token === "(") {
         addOpenParen();
         return;
     }
-
     if (token === ")") {
         addCloseParen();
         return;
     }
-
     addNumberToken(token);
-}
+};
 
-function backspace() {
-    if (justEvaluated || hasError) {
+const backspace = () => {
+    if (state.justEvaluated || state.hasError) {
         clearAll();
         return;
     }
-    expression = expression.slice(0, -1);
-    if (expression === "") {
-        result = "0";
+    state.expression = state.expression.slice(0, -1);
+    if (state.expression === "") {
+        state.result = "0";
     }
     render();
-}
+};
 
-keypad.addEventListener("click", function (event) {
+keypad.addEventListener("click", (event) => {
     const key = event.target.closest("button[data-value]");
     if (key) {
         addToken(key.dataset.value);
     }
 });
 
-// Hỗ trợ gõ phím trên bàn phím máy tính
-document.addEventListener("keydown", function (event) {
+const KEY_TOKENS = {
+    "+": "+",
+    "-": "−",
+    "*": "×",
+    x: "×",
+    "/": "÷",
+    "%": "%",
+    "(": "(",
+    ")": ")",
+    "=": "=",
+    Enter: "=",
+    Backspace: "backspace",
+    Escape: "C",
+    Delete: "C"
+};
+
+document.addEventListener("keydown", (event) => {
     if (event.ctrlKey || event.metaKey || event.altKey) {
         return;
     }
-
     const key = event.key;
-    let token = null;
+    const token = TOKEN_PATTERN.test(key) && key.length === 1
+        ? key
+        : KEY_TOKENS[key] || KEY_TOKENS[key.toLowerCase()];
 
-    if (/^[0-9.]$/.test(key)) {
-        token = key;
-    } else if (key === "+") {
-        token = "+";
-    } else if (key === "-") {
-        token = "−";
-    } else if (key === "*" || key.toLowerCase() === "x") {
-        token = "×";
-    } else if (key === "/") {
-        token = "÷";
-    } else if (key === "%") {
-        token = "%";
-    } else if (key === "(" || key === ")") {
-        token = key;
-    } else if (key === "=" || key === "Enter") {
-        token = "=";
-    } else if (key === "Backspace") {
-        event.preventDefault();
-        backspace();
-        return;
-    } else if (key === "Escape" || key === "Delete") {
-        event.preventDefault();
-        addToken("C");
+    if (token === undefined) {
         return;
     }
-
-    if (token !== null) {
-        event.preventDefault();
+    event.preventDefault();
+    if (token === "backspace") {
+        backspace();
+    } else {
         addToken(token);
     }
 });
