@@ -11,7 +11,8 @@
         <h1>Bài 17 - Kiểm tra dữ liệu biểu mẫu</h1>
     </header>
 
-    <form class="thedk" id="thedk" novalidate>
+    <main>
+        <form class="thedk" id="thedk" novalidate>
         <h2>Đăng ký tài khoản</h2>
         <p class="mo-ta">Dữ liệu được kiểm tra bằng JavaScript trước khi gửi</p>
 
@@ -23,7 +24,7 @@
 
         <div class="nhom-o">
             <label for="email">Email</label>
-            <input type="text" id="email" name="email" placeholder="an.nv@tlu.edu.vn" autocomplete="email" aria-describedby="tb-email">
+            <input type="email" id="email" name="email" placeholder="an.nv@tlu.edu.vn" autocomplete="email" inputmode="email" aria-describedby="tb-email">
             <div class="tb" id="tb-email" aria-live="polite"></div>
         </div>
 
@@ -41,7 +42,8 @@
 
         <button type="submit">Đăng ký</button>
         <p class="thong-bao" id="thong-bao" role="status" aria-live="polite"></p>
-    </form>
+        </form>
+    </main>
 
     <footer class="page-footer">
         Đặng Phương Trang · MSSV 2551261090 · 2026
