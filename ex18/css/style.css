@@ -19,6 +19,10 @@ body {
     line-height: 1.6;
 }
 
+img {
+    max-width: 100%;
+}
+
 .baibao {
     width: 760px;
     max-width: 100%;
