@@ -2,7 +2,7 @@
 
 ## Description (Mô tả)
 
-Biểu mẫu **Đăng ký tài khoản** kiểm tra dữ liệu ngay trên trình duyệt. Bốn trường Họ và tên, Email, Mật khẩu, Xác nhận mật khẩu được kiểm tra khi người dùng gõ và khi bấm **Đăng ký**. Ô nhập đổi viền đỏ/nền hồng khi sai, viền xanh khi đúng, kèm dòng thông báo `✗ lý do` hoặc `✓ Hợp lệ`.
+Biểu mẫu **Đăng ký tài khoản** kiểm tra dữ liệu ngay trên trình duyệt. Bốn trường Họ và tên, Email, Mật khẩu, Xác nhận mật khẩu được kiểm tra khi người dùng gõ (`input`) và khi bấm **Đăng ký** (`submit`). Ô nhập đổi viền đỏ/nền hồng khi sai, viền xanh khi đúng, kèm dòng thông báo `✗ [Lý do lỗi cụ thể]` hoặc `✓ Hợp lệ`.
 
 ## Demo (Ảnh chụp giao diện)
 
@@ -25,29 +25,40 @@ ex17/
 
 ## Techniques (Kỹ thuật chính)
 
-- Bắt sự kiện `input` để kiểm tra ngay khi gõ và sự kiện `submit` để kiểm tra toàn bộ biểu mẫu.
+- HTML ngữ nghĩa: `<header>`, `<main>`, `<form>`, `<footer>`; mỗi input có `<label>` và `aria-describedby`.
+- Bắt sự kiện `input` để kiểm tra ngay khi gõ và sự kiện `submit` để kiểm tra toàn bộ biểu mẫu (`novalidate` để dùng thông báo tùy biến).
 - Quy tắc kiểm tra:
   - Họ và tên: không để trống, tối thiểu 2 ký tự.
-  - Email: phải có `@` và tên miền phía sau; kiểm tra theo từng lý do cụ thể. Ví dụ `an.vn@` → `✗ Email không hợp lệ (thiếu tên miền)`, thiếu `@` → `Email không hợp lệ (thiếu ký tự @)`, sai định dạng chung → `Email không hợp lệ (sai định dạng)`.
+  - Email: kiểm tra theo lý do cụ thể (rỗng, khoảng trắng, thiếu `@`, nhiều `@`, thiếu tên người dùng, thiếu tên miền, tên miền thiếu dấu chấm/sai). Ví dụ `an.vn@` → `✗ Email không hợp lệ (thiếu tên miền)`.
   - Mật khẩu: tối thiểu 6 ký tự.
   - Xác nhận mật khẩu: không rỗng và trùng khớp với ô Mật khẩu.
-- Thêm/bớt lớp `.loi` và `.ok` trên `<input>` để đổi viền, nền; dòng `.tb` nhận `.loi` / `.ok` để đổi màu chữ.
 - Trạng thái sai: viền `2px solid #dc2626`, nền `#fef2f2`, thông báo đỏ `#dc2626`.
 - Trạng thái đúng: viền `2px solid #16a34a`, nền `#ffffff`, thông báo xanh `#16a34a`.
-- Đổi mật khẩu sẽ kiểm tra lại ô xác nhận; `preventDefault()` chặn gửi form, chỉ hiện thông báo thành công khi cả bốn trường hợp lệ.
+- Khi submit lỗi: dùng `filter()` thu thập danh sách lỗi, hiển thị tổng hợp trong `#thong-bao` với `role="alert"` và focus ô lỗi đầu tiên.
+- Đổi mật khẩu sẽ kiểm tra lại ô xác nhận; `preventDefault()` chặn gửi form khi chưa hợp lệ.
+- Input email dùng `type="email"` + `inputmode="email"` để tối ưu bàn phím di động.
 - Biểu mẫu `.thedk` rộng `560px`, nền trắng, viền `#fed7aa`, bo góc `12px`, đặt trên nền kem cam `#fff7ed`; nút Đăng ký nền `#c2410c`, chữ trắng, rộng 100%, bo góc `8px`.
-- Mỗi ô nhập liên kết với dòng thông báo qua `aria-describedby`; thông báo có `aria-live` và `aria-invalid` được cập nhật theo trạng thái.
-- Dùng arrow function, `map()`/`every()`/`find()`; script tải với `defer`.
-- Responsive bằng `@media (max-width: 600px)`.
+- Dùng Flexbox căn bố cục, biến CSS `:root`, dark mode (`prefers-color-scheme: dark`) và `prefers-reduced-motion`.
+- JS dùng arrow function, `map()`/`filter()`/`find()`/`every()`; script tải với `defer`.
 
-## Usage (Cách chạy)
+## Installation (Cài đặt)
 
-Mở file `index.html` bằng trình duyệt hiện đại. Nhập dữ liệu để xem phản hồi trực tiếp, sau đó bấm **Đăng ký**. Không cần cài thêm thư viện.
+Không cần cài đặt thư viện. Chỉ cần trình duyệt hiện đại.
 
-Hoặc chạy server tĩnh:
+Nếu muốn chạy bằng server tĩnh (tùy chọn), cần Node.js và chạy:
 
 ```bash
 npx serve ex17
+```
+
+## Usage (Cách chạy)
+
+Mở trực tiếp file `index.html` bằng trình duyệt hiện đại. Nhập dữ liệu để xem phản hồi trực tiếp, sau đó bấm **Đăng ký**.
+
+Nếu đang ở trong thư mục `ex17/`:
+
+```bash
+npm run start
 ```
 
 ## Đối chiếu với yêu cầu
@@ -59,7 +70,7 @@ npx serve ex17
 | Email: đúng định dạng (có `@` và tên miền) | Đạt |
 | Mật khẩu: tối thiểu 6 ký tự | Đạt |
 | Xác nhận: không rỗng, khớp mật khẩu | Đạt |
-| Sai: viền đỏ `#dc2626`, nền `#fef2f2`, thông báo `✗ ...` đỏ | Đạt |
+| Sai: viền đỏ `#dc2626`, nền `#fef2f2`, thông báo `✗ [lý do]` đỏ | Đạt |
 | Đúng: viền xanh `#16a34a`, thông báo `✓ Hợp lệ` xanh | Đạt |
 | Kiểm tra khi bấm Đăng ký và khi gõ (`input`) | Đạt |
 | `.thedk` 560px, viền `#fed7aa`, bo 12px, nền trắng; trang `#fff7ed` | Đạt |
