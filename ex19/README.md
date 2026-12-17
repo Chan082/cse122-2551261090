@@ -37,18 +37,6 @@ ex19/
 
 Mở file `index.html` bằng trình duyệt hiện đại. Không cần cài thêm thư viện.
 
-## Đối chiếu yêu cầu
-
-| Yêu cầu | Trạng thái |
-| --- | --- |
-| Cột trái 300px, ảnh `images/muine.jpg`, bo góc 8px, box-shadow | Đạt |
-| Cột phải 1fr | Đạt |
-| Tiêu đề `Mũi Né – Huyền bí và quyến rũ`, `#C9A227`, 28px, bóng đổ xám nhạt | Đạt |
-| Khung nội dung `2px dashed #E07B00`, bo góc 8px, 2 đoạn văn | Đạt |
-| Chỉ tô đỏ chữ `Mũi Né` và `Hòn Rơm` | Đạt |
-| Ảnh lỗi hiện chữ `Đồi cát Mũi Né` | Đạt |
-| Nền trắng, nội dung UTF-8 tiếng Việt chuẩn | Đạt |
-
 ## Author / Contact (Tác giả / Liên hệ)
 
 - **Full name**: Đặng Phương Trang
