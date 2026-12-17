@@ -17,6 +17,8 @@ ex18/
 │   └── style.css
 ├── images/
 │   └── Diendien.jpg
+├── .gitignore
+├── package.json
 ├── preview.png
 └── README.md
 ```
@@ -24,16 +26,34 @@ ex18/
 ## Techniques (Kỹ thuật chính)
 
 - Tiêu đề `<h1>Bông điên điển<span>Món ngon mùa nước nổi</span></h1>`: cả hai dòng màu cam `#E65100`; `h1` cỡ `30px` đậm, `h1 span` là khối riêng (`display: block`) cỡ `0.6em`, nét thường (`font-weight: 400`).
-- Khung bài báo `div.cotbai` dùng `display: grid; grid-template-columns: 2fr 1fr; gap: 24px` — cột trái chiếm 2 phần, cột phải 1 phần.
-- Chữ cái đầu rơi (`drop cap`) chỉ áp dụng cho đoạn văn đầu tiên nhờ `.cot-bai p:first-of-type::first-letter`: cỡ `3rem`, màu `#E65100`, `float: left`. Đoạn thứ hai giữ chữ thường.
-- Ảnh `images/Diendien.jpg` nằm trong cột phải, rộng 100% cột, `border-radius: 8px`.
+- Khung bài báo `div.cot-bai.cotbai` dùng `display: grid; grid-template-columns: 2fr 1fr; gap: 24px`.
+- Drop cap chỉ áp dụng cho đoạn văn đầu tiên nhờ `.cot-bai p:first-of-type::first-letter`: cỡ `3rem`, màu `#E65100`, `float: left`. Đoạn thứ hai giữ chữ thường.
+- Ảnh `images/Diendien.jpg` trong cột phải, rộng 100% cột, `border-radius: 8px`.
 - Hộp phụ `<aside>`: viền `2px solid #2E7D32`, nền `#f4fbf4`; tiêu đề `<h2>` xanh `#2E7D32`, in nghiêng.
-- Danh sách `<ul>` gồm 7 mục chia hai cột bằng `columns: 2` kết hợp `column-gap: 24px`; mỗi `li` đặt `break-inside: avoid` để không bị cắt dòng.
-- Nền trang trắng, bài báo giới hạn `760px` và căn giữa; responsive: dưới `640px` chuyển lưới về một cột và danh sách về một cột.
+- Danh sách `<ul>` gồm 7 mục chia hai cột bằng `columns: 2` + `column-gap: 24px`; `li` có `break-inside: avoid`.
+- Responsive: dưới `640px` chuyển lưới về một cột và danh sách về một cột.
+
+## Installation (Cài đặt)
+
+Không cần cài đặt thư viện. Chỉ cần trình duyệt hiện đại.
+
+Tùy chọn (cần Node.js): `npx serve ex18`.
 
 ## Usage (Cách chạy)
 
-Mở file `index.html` bằng trình duyệt hiện đại. Không cần cài thêm thư viện.
+Mở trực tiếp file `index.html` bằng trình duyệt hiện đại.
+
+## Đối chiếu với yêu cầu
+
+| Yêu cầu | Trạng thái |
+| --- | --- |
+| `h1` 2 dòng, cam `#E65100`, 30px; `span` block, `0.6em`, font-weight 400 | Đạt |
+| `.cotbai` grid `2fr 1fr`, gap `24px` | Đạt |
+| Drop cap chỉ đoạn đầu (`:first-of-type::first-letter`), `3rem`, `#E65100` | Đạt |
+| Ảnh `images/Diendien.jpg` bo góc `8px` | Đạt |
+| Aside viền `#2E7D32` 2px, nền `#f4fbf4`, h2 xanh in nghiêng | Đạt |
+| 7 đặc sản chia 2 cột bằng `columns: 2` | Đạt |
+| Cấu trúc `ex18/index.html`, `css/style.css`, `images/` | Đạt |
 
 ## Author / Contact (Tác giả / Liên hệ)
 
