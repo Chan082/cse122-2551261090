@@ -1,8 +1,10 @@
 :root {
     --vang-dong: #C9A227;
     --cam-vien: #E07B00;
-    --do-tham: #C62828;
+    --do-noi-bat: #D71920;
     --chu: #333333;
+    --nen: #FFFFFF;
+    --khung-nen: #FFFFFF;
 }
 
 * {
@@ -12,20 +14,27 @@
 body {
     margin: 0;
     padding: 40px 20px;
-    background-color: #FFFFFF;
+    background-color: var(--nen);
     color: var(--chu);
     font-family: Arial, Helvetica, sans-serif;
     line-height: 1.6;
 }
 
-/* Bố cục 2 cột: ảnh trái 300px, chữ phải 1fr */
+img {
+    max-width: 100%;
+}
+
+/* Bo cuc 2 cot: anh trai 300px, chu phai 1fr */
 .baiviet {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.bo-cuc {
     display: grid;
     grid-template-columns: 300px 1fr;
     gap: 28px;
     align-items: start;
-    max-width: 900px;
-    margin: 0 auto;
 }
 
 .cot-anh {
@@ -40,19 +49,19 @@ body {
     box-shadow: 0 14px 30px rgba(0, 0, 0, 0.28);
 }
 
-/* Tiêu đề vàng đồng với bóng đổ kép */
+/* Tieu de vang dong voi bong do xam nhat phia sau */
 h1 {
     margin: 0 0 18px;
     color: var(--vang-dong);
     font-size: 28px;
     line-height: 1.25;
-    text-shadow: 2px 2px 0 #B08D1E, 4px 4px 8px rgba(0, 0, 0, 0.3);
+    text-shadow: 2px 2px 0 #D9D9D9, 4px 4px 8px rgba(0, 0, 0, 0.15);
 }
 
-/* Khung nội dung viền nét đứt */
+/* Khung noi dung vien net dut */
 .khung-noi-dung {
     padding: 18px 22px;
-    background-color: #FFFFFF;
+    background-color: var(--khung-nen);
     border: 2px dashed var(--cam-vien);
     border-radius: 8px;
 }
@@ -68,9 +77,10 @@ h1 {
     margin-bottom: 0;
 }
 
-/* Từ khóa địa danh được tô nổi bật */
+/* Chi to do cac tu khoa duoc yeu cau */
 .tu-khoa {
-    color: var(--do-tham);
+    color: var(--do-noi-bat);
+    font-weight: 700;
 }
 
 @media (max-width: 720px) {
@@ -78,7 +88,7 @@ h1 {
         padding: 24px 16px;
     }
 
-    .baiviet {
+    .bo-cuc {
         grid-template-columns: 1fr;
         gap: 20px;
     }
