@@ -7,7 +7,8 @@ const email = document.getElementById("email");
 const matKhau = document.getElementById("mat-khau");
 const xacNhan = document.getElementById("xac-nhan");
 
-const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+// Email cơ bản: có đúng 1 @, tên miền có dấu chấm và không có dấu chấm liền nhau.
+const EMAIL_REGEX = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/;
 
 const kiemTraHoTen = (value) => {
     const ten = value.trim();
@@ -47,7 +48,7 @@ const kiemTraEmail = (value) => {
     if (!domain.includes(".")) {
         return { ok: false, thongDiep: "Email không hợp lệ (tên miền thiếu dấu chấm)" };
     }
-    if (domain.startsWith(".") || domain.endsWith(".")) {
+    if (domain.includes("..") || domain.startsWith(".") || domain.endsWith(".")) {
         return { ok: false, thongDiep: "Email không hợp lệ (tên miền không đúng)" };
     }
     if (!EMAIL_REGEX.test(mail)) {
@@ -113,23 +114,42 @@ cacTruong.forEach((truong) => {
             capNhatTruong(cacTruong[3]);
         }
 
-        thongBao.classList.remove("hien");
+        xoaThongBao();
     });
 });
+
+const hienThongBaoLoi = (dsLoi) => {
+    thongBao.classList.remove("hien");
+    thongBao.classList.add("loi");
+    thongBao.setAttribute("role", "alert");
+    thongBao.textContent = `✗ Vui lòng sửa ${dsLoi.length} lỗi: ${dsLoi.join(" • ")}`;
+};
+
+const xoaThongBao = () => {
+    thongBao.classList.remove("hien", "loi");
+    thongBao.setAttribute("role", "status");
+    thongBao.textContent = "";
+};
 
 // Kiểm tra toàn bộ khi bấm nút Đăng ký.
 thedk.addEventListener("submit", (event) => {
     event.preventDefault();
 
-    if (!kiemTraTatCa()) {
-        thongBao.classList.remove("hien");
-        const oLoi = cacTruong.find((truong) => !truong.kiemTra(truong.input.value).ok);
-        if (oLoi) {
-            oLoi.input.focus();
-        }
+    const dsLoi = cacTruong
+        .map((truong) => ({ truong, ketQua: truong.kiemTra(truong.input.value) }))
+        .filter((item) => !item.ketQua.ok);
+
+    // Cập nhật hiển thị cho tất cả trường.
+    cacTruong.forEach((truong) => capNhatTruong(truong));
+
+    if (dsLoi.length > 0) {
+        hienThongBaoLoi(dsLoi.map((item) => item.ketQua.thongDiep));
+        dsLoi[0].truong.input.focus();
         return;
     }
 
-    thongBao.textContent = "✓ Đăng ký thành công!";
+    thongBao.classList.remove("loi");
     thongBao.classList.add("hien");
+    thongBao.setAttribute("role", "status");
+    thongBao.textContent = "✓ Đăng ký thành công!";
 });
