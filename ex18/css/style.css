@@ -4,6 +4,8 @@
     --xanh-nhat: #F4FBF4;
     --chu: #3B3B3B;
     --nen-bao: #FEFDFA;
+    --nen-trang: #FFFFFF;
+    --aside-bg: #F4FBF4;
 }
 
 * {
@@ -13,7 +15,7 @@
 body {
     margin: 0;
     padding: 24px 16px;
-    background-color: #FFFFFF;
+    background-color: var(--nen-trang);
     color: var(--chu);
     font-family: Georgia, "Times New Roman", serif;
     line-height: 1.6;
@@ -31,8 +33,12 @@ img {
     background-color: var(--nen-bao);
 }
 
+.tieu-de-bai {
+    margin-bottom: 18px;
+}
+
 h1 {
-    margin: 0 0 18px;
+    margin: 0;
     color: var(--cam-dam);
     font-size: 30px;
     font-weight: 700;
@@ -46,26 +52,28 @@ h1 span {
     font-weight: 400;
 }
 
-.cot-bai,
-.cotbai {
+.cot-bai {
     display: grid;
     grid-template-columns: 2fr 1fr;
     gap: 24px;
     align-items: start;
 }
 
-.cot-bai p,
-.cotbai p {
+.cot-bai p {
     margin: 0 0 16px;
     font-size: 16px;
     line-height: 1.65;
     text-align: justify;
 }
 
-.cot-bai p:first-of-type::first-letter,
-.cotbai p:first-of-type::first-letter {
+.cot-bai p:last-child {
+    margin-bottom: 0;
+}
+
+/* Drop cap: chi ap dung cho doan van dau tien */
+.cot-bai p:first-of-type::first-letter {
     float: left;
-    margin: 4px 8px 0 0;
+    margin: 2px 8px 0 0;
     color: var(--cam-dam);
     font-size: 3rem;
     font-weight: 700;
@@ -79,25 +87,24 @@ h1 span {
     border-radius: 8px;
 }
 
+/* Hop phu "Huong vi mien Nam" */
 .hop-phu {
     margin-top: 20px;
-    padding: 16px 20px;
-    background-color: var(--xanh-nhat);
+    padding: 14px 20px;
     border: 2px solid var(--xanh-la);
-    border-radius: 8px;
+    background-color: var(--aside-bg);
 }
 
 .hop-phu h2 {
     margin: 0 0 10px;
     color: var(--xanh-la);
-    font-size: 20px;
+    font-size: 22px;
     font-style: italic;
-    font-weight: 700;
 }
 
 .hop-phu ul {
     margin: 0;
-    padding-left: 20px;
+    padding-left: 22px;
     columns: 2;
     column-gap: 24px;
 }
@@ -110,25 +117,33 @@ h1 span {
 }
 
 @media (max-width: 640px) {
-    body {
-        padding: 16px 10px;
-    }
-
     .baibao {
         padding: 18px;
     }
 
-    .cot-bai,
-    .cotbai {
+    .cot-bai {
         grid-template-columns: 1fr;
         gap: 16px;
     }
 
-    h1 {
-        font-size: 26px;
-    }
-
     .hop-phu ul {
         columns: 1;
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --nen-trang: #1F2937;
+        --nen-bao: #111827;
+        --chu: #E5E7EB;
+        --aside-bg: #1F3A2A;
+    }
+
+    .hop-phu {
+        border-color: #4CAF50;
+    }
+
+    .hop-phu h2 {
+        color: #86EFAC;
     }
 }
