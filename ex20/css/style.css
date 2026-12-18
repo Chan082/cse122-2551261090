@@ -73,11 +73,7 @@ body {
 
 /* Gold gradient caption */
 .gold-caption {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 12px;
-    margin: 0;
+    margin: 10px 0 0;
     font-family: Georgia, "Times New Roman", serif;
     font-size: 27px;
     font-style: italic;
@@ -91,7 +87,6 @@ body {
     color: transparent;
     -webkit-text-fill-color: transparent;
     filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.85));
-    pointer-events: none;
 }
 
 /* 13 effect buttons */
@@ -217,5 +212,13 @@ body {
     .effect-btn {
         padding: 6px 9px;
         font-size: 12.5px;
+    }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+    .effect-image,
+    .effect-btn {
+        transition: none !important;
     }
 }
