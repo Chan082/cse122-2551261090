@@ -1,6 +1,4 @@
-/* ================= Bài 22 - Chuyển đổi giao diện Sáng / Tối ================= */
-
-/* ---------- 1. Bảng màu: chế độ Sáng ---------- */
+/* 1. Biến màu: chế độ Sáng */
 :root {
     --nen: #ffffff;
     --chu: #0f172a;
@@ -9,7 +7,7 @@
     --nhan: #2563eb;
 }
 
-/* ---------- Chế độ Tối ghi đè biến màu ---------- */
+/* Chế độ Tối: ghi đè biến màu */
 body.toi {
     --nen: #0f172a;
     --chu: #e2e8f0;
@@ -39,7 +37,7 @@ body {
     padding: 28px 20px 46px;
 }
 
-/* ---------- 2. Thanh đầu trang ---------- */
+/* Thanh đầu trang */
 .thanh-dau {
     display: flex;
     align-items: center;
@@ -53,10 +51,11 @@ body {
     font-size: 22px;
     line-height: 1.3;
     font-weight: 700;
-    letter-spacing: 0.2px;
+    color: var(--chu);
+    transition: color 0.35s ease;
 }
 
-/* Nút gạt viên thuốc 64 x 32 */
+/* Nút gạt viên thuốc 64px x 32px */
 .cong-gat {
     position: relative;
     flex: 0 0 auto;
@@ -67,11 +66,10 @@ body {
     border-radius: 999px;
     background-color: var(--nhan);
     cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
-    transition: background-color 0.3s ease;
+    transition: background-color 0.35s ease;
 }
 
-.cong-gat .cham {
+.cong-gat .cham-tron {
     position: absolute;
     top: 3px;
     left: 3px;
@@ -80,11 +78,11 @@ body {
     border-radius: 50%;
     background-color: #ffffff;
     box-shadow: 0 1px 4px rgba(15, 23, 42, 0.35);
-    transition: transform 0.32s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: transform 0.32s ease, background-color 0.35s ease;
 }
 
-/* Chế độ Tối: chấm trắng trượt sang phải */
-body.toi .cong-gat .cham {
+/* Chế độ Tối: chấm tròn trượt sang phải */
+body.toi .cong-gat .cham-tron {
     transform: translateX(32px);
 }
 
@@ -93,7 +91,7 @@ body.toi .cong-gat .cham {
     outline-offset: 3px;
 }
 
-/* ---------- 3. Ba thẻ nội dung ---------- */
+/* Ba thẻ thông tin */
 .noi-dung {
     display: flex;
     flex-direction: column;
@@ -105,7 +103,7 @@ body.toi .cong-gat .cham {
     background-color: var(--the);
     border: 1px solid var(--vien);
     border-radius: 10px;
-    transition: background-color 0.35s ease, border-color 0.35s ease;
+    transition: background-color 0.35s ease, border-color 0.35s ease, color 0.35s ease;
 }
 
 .the h2 {
@@ -121,6 +119,8 @@ body.toi .cong-gat .cham {
     margin: 0;
     font-size: 14.5px;
     line-height: 1.55;
+    color: var(--chu);
+    transition: color 0.35s ease;
 }
 
 .the code {
@@ -133,8 +133,12 @@ body.toi .cong-gat .cham {
     transition: color 0.35s ease, background-color 0.35s ease;
 }
 
-/* ---------- 4. Ghi chú cuối trang ---------- */
-.ghi-chu {
+body.toi .the code {
+    background-color: rgba(96, 165, 250, 0.12);
+}
+
+/* Dòng trạng thái */
+.trang-thai {
     margin: 24px 0 0;
     font-size: 13.5px;
     color: var(--chu);
@@ -142,7 +146,7 @@ body.toi .cong-gat .cham {
     transition: color 0.35s ease, opacity 0.35s ease;
 }
 
-/* ---------- Responsive ---------- */
+/* Responsive */
 @media (max-width: 560px) {
     .khung {
         padding: 22px 16px 34px;
