@@ -1,10 +1,10 @@
 :root {
-    --vang-dong: #C9A227;
-    --cam-vien: #E07B00;
-    --do-noi-bat: #D71920;
-    --chu: #333333;
-    --nen: #FFFFFF;
-    --khung-nen: #FFFFFF;
+    --gold: #C9A227;
+    --border-orange: #E07B00;
+    --place-red: #C62828;
+    --text: #333333;
+    --bg: #FFFFFF;
+    --box-bg: #FFFFFF;
 }
 
 * {
@@ -14,8 +14,8 @@
 body {
     margin: 0;
     padding: 40px 20px;
-    background-color: var(--nen);
-    color: var(--chu);
+    background-color: var(--bg);
+    color: var(--text);
     font-family: Arial, Helvetica, sans-serif;
     line-height: 1.6;
 }
@@ -24,24 +24,24 @@ img {
     max-width: 100%;
 }
 
-/* Bo cuc 2 cot: anh trai 300px, chu phai 1fr */
-.baiviet {
+/* Two-column layout: 300px photo left, text right */
+.page {
     max-width: 900px;
     margin: 0 auto;
 }
 
-.bo-cuc {
+.layout {
     display: grid;
     grid-template-columns: 300px 1fr;
     gap: 28px;
     align-items: start;
 }
 
-.cot-anh {
+.photo-col {
     margin: 0;
 }
 
-.cot-anh img {
+.photo-col img {
     display: block;
     width: 100%;
     height: auto;
@@ -49,37 +49,37 @@ img {
     box-shadow: 0 14px 30px rgba(0, 0, 0, 0.28);
 }
 
-/* Tieu de vang dong voi bong do xam nhat phia sau */
+/* Gold title with light gray shadow behind */
 h1 {
     margin: 0 0 18px;
-    color: var(--vang-dong);
+    color: var(--gold);
     font-size: 28px;
     line-height: 1.25;
     text-shadow: 2px 2px 0 #D9D9D9, 4px 4px 8px rgba(0, 0, 0, 0.15);
 }
 
-/* Khung noi dung vien net dut */
-.khung-noi-dung {
+/* Dashed border content box */
+.content-box {
     padding: 18px 22px;
-    background-color: var(--khung-nen);
-    border: 2px dashed var(--cam-vien);
+    background-color: var(--box-bg);
+    border: 2px dashed var(--border-orange);
     border-radius: 8px;
 }
 
-.khung-noi-dung p {
+.content-box p {
     margin: 0 0 12px;
     font-size: 15.5px;
     line-height: 1.68;
     text-align: justify;
 }
 
-.khung-noi-dung p:last-child {
+.content-box p:last-child {
     margin-bottom: 0;
 }
 
-/* Chi to do cac tu khoa duoc yeu cau */
-.tu-khoa {
-    color: var(--do-noi-bat);
+/* Highlighted place names */
+.place-name {
+    color: var(--place-red);
     font-weight: 700;
 }
 
@@ -88,7 +88,7 @@ h1 {
         padding: 24px 16px;
     }
 
-    .bo-cuc {
+    .layout {
         grid-template-columns: 1fr;
         gap: 20px;
     }
@@ -97,15 +97,15 @@ h1 {
         font-size: 24px;
     }
 
-    .cot-anh img {
+    .photo-col img {
         max-width: 300px;
     }
 
-    .khung-noi-dung {
+    .content-box {
         padding: 16px 18px;
     }
 
-    .khung-noi-dung p {
+    .content-box p {
         font-size: 15px;
     }
 }
