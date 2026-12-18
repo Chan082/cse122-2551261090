@@ -1,8 +1,8 @@
-# Bài 20 - Hiệu ứng ảnh với CSS3 Filter &amp; Transform
+# Bài 20 - Hiệu ứng ảnh với CSS3 Filter & Transform
 
 ## Description (Mô tả)
 
-Phòng thí nghiệm hiệu ứng ảnh: một khung trưng bày nền tối `#1c2226`, bo góc `12px`, hiển thị ảnh hoa hồng cùng dòng chữ nghệ thuật **“Special For You”** in nghiêng, tô màu vàng ánh kim bằng `linear-gradient` kết hợp `background-clip: text`. Bên dưới là thanh điều khiển **13 nút** hiệu ứng: Gray, Xray, Invert, FlipH, FlipV, Glow, Shadow, Bold Shadow, DropShadow, Blur, Wave, Mask, Alpha. Mặc định nút **Gray** được chọn và ảnh ở trạng thái `grayscale(1)`; khi bấm một nút, nút đó sáng xanh `#0d6efd` và ảnh chuyển hiệu ứng với chuyển động mượt.
+Phòng thí nghiệm hiệu ứng ảnh: khung trưng bày nền tối `#1c2226`, bo góc `12px`, hiển thị ảnh hoa hồng cùng dòng chữ nghệ thuật **"Special For You"** in nghiêng, màu vàng ánh kim bằng `linear-gradient` kết hợp `background-clip: text`. Bên dưới là thanh điều khiển **13 nút** hiệu ứng: Gray, Xray, Invert, FlipH, FlipV, Glow, Shadow, Bold Shadow, DropShadow, Blur, Wave, Mask, Alpha. Mặc định nút **Gray** được chọn và ảnh ở trạng thái `grayscale(1)`; khi bấm nút khác, nút đó sáng xanh `#0d6efd` và ảnh chuyển hiệu ứng mượt.
 
 ## Demo (Ảnh chụp giao diện)
 
@@ -25,21 +25,33 @@ ex20/
 
 ## Techniques (Kỹ thuật chính)
 
-- **Khung trưng bày** `.khung-anh`: rộng `640px`, nền `#1c2226`, `border-radius: 12px`, canh giữa trang; ảnh rộng `340px` (đúng tỉ lệ 53% như mẫu), bo góc `10px`.
-- **Chữ ánh kim** `.chu-anh-kim`: `font-style: italic`, cỡ `27px`, gradient vàng nhiều sắc độ, `-webkit-background-clip: text; background-clip: text;` cùng `color: transparent` để chữ mang màu gradient.
+- **Khung trưng bày** `.image-frame`: nền `#1c2226`, `border-radius: 12px`, căn giữa; ảnh `images/hoahong.gif` bo góc, có `alt="Hoa hồng"` (khi lỗi ảnh sẽ hiện chữ Hoa hồng).
+- **Chữ ánh kim** `.gold-caption`: `font-style: italic`, gradient vàng nhiều sắc độ, `background-clip: text` + `color: transparent`.
 - **13 hiệu ứng**:
-  - `grayscale(1)` – Gray; `grayscale(1) invert(1)` – Xray; `invert(1)` – Invert.
-  - `transform: scaleX(-1)` – FlipH; `scaleY(-1)` – FlipV.
-  - `drop-shadow(...)` nhiều lớp – Glow, Shadow, Bold Shadow, DropShadow.
-  - `blur(3px)` – Blur; `mask-image` radial-gradient – Mask; `opacity: 0.45` – Alpha.
-- **Wave bằng SVG Filter**: thẻ `<svg>` ẩn chứa `<filter id="song">` với `feTurbulence` + `feDisplacementMap`, áp dụng qua `filter: url(#song)` để tạo gợn sóng.
-- **Tương tác**: JavaScript gắn sự kiện cho từng nút, đổi lớp hiệu ứng trên ảnh, cập nhật `aria-pressed` và trạng thái `.dang-chon` (nền `#0d6efd`, chữ trắng). Ảnh có `transition` cho `filter`, `transform`, `opacity`, `mask-image` nên chuyển cảnh mượt.
-- **Mặc định**: nút Gray có sẵn lớp `.dang-chon`, ảnh có sẵn `.hieu-ung-gray` nên mở trang là thấy ngay hiệu ứng xám.
-- **Responsive**: dưới `720px`, khung thu về 100% bề rộng, ảnh co theo khung, chữ nghệ thuật còn `23px`, các nút tự xuống dòng; tại `360px` không tràn ngang.
+  - `grayscale(1)` - Gray; `grayscale(1) invert(1)` - Xray; `invert(1)` - Invert.
+  - `transform: scaleX(-1)` - FlipH; `scaleY(-1)` - FlipV.
+  - `drop-shadow(...)` nhiều lớp - Glow, Shadow, Bold Shadow, DropShadow.
+  - `blur(3px)` - Blur; `mask-image` radial-gradient - Mask; `opacity: 0.45` - Alpha.
+- **Wave bằng SVG filter**: `<filter id="song">` dùng `feTurbulence` + `feDisplacementMap`, áp dụng qua `filter: url(#song)`.
+- **Tương tác**: JavaScript đổi class hiệu ứng trên ảnh, cập nhật trạng thái nút `.is-active` và `aria-pressed`. Ảnh có `transition` cho `filter/transform/opacity/mask-image` nên chuyển mượt.
+- **Mặc định**: nút Gray active (`#0d6efd`) và ảnh có class `effect-gray` khi mở trang.
+- **Responsive**: dưới `720px` khung co theo màn hình, nút tự xuống dòng.
 
 ## Usage (Cách chạy)
 
 Mở file `index.html` bằng trình duyệt hiện đại (Chrome, Edge, Firefox). Không cần cài thêm thư viện.
+
+## Đối chiếu yêu cầu
+
+| Yêu cầu | Trạng thái |
+| --- | --- |
+| Khung `.khung-anh`/`.image-frame` nền `#1c2226`, bo góc 12px | Đạt |
+| Ảnh `images/hoahong.gif` + chữ “Special For You” vàng ánh kim gradient | Đạt |
+| 13 nút hiệu ứng đúng danh sách | Đạt |
+| Mặc định Gray chọn, `grayscale(1)` | Đạt |
+| Bấm nút: nút active xanh `#0d6efd`, ảnh đổi hiệu ứng, transition mượt | Đạt |
+| Wave dùng SVG `<filter id="song">` | Đạt |
+| Ảnh lỗi hiện chữ `Hoa hồng` | Đạt |
 
 ## Author / Contact (Tác giả / Liên hệ)
 
