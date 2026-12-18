@@ -38,6 +38,7 @@ ex19/
 
 Mở file `index.html` bằng trình duyệt hiện đại. Không cần cài thêm thư viện.
 
+<<<<<<< HEAD
 ## Đối chiếu yêu cầu
 
 | Yêu cầu | Trạng thái |
@@ -51,6 +52,8 @@ Mở file `index.html` bằng trình duyệt hiện đại. Không cần cài th
 | Ảnh lỗi hiện chữ `Đồi cát Mũi Né` | Đạt |
 | Nền trắng, nội dung UTF-8 tiếng Việt chuẩn | Đạt |
 
+=======
+>>>>>>> 460b88a87fdab5be324deb44028be6df371af874
 ## Author / Contact (Tác giả / Liên hệ)
 
 - **Full name**: Đặng Phương Trang
