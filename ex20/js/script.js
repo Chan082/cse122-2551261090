@@ -1,41 +1,44 @@
 (function () {
     'use strict';
 
-    var anh = document.getElementById('anh-hieu-ung');
-    var cacNut = Array.prototype.slice.call(document.querySelectorAll('.nut'));
+    const image = document.getElementById('effect-image');
+    const buttons = Array.from(document.querySelectorAll('.effect-btn'));
 
-    if (!anh || cacNut.length === 0) {
+    if (!image || buttons.length === 0) {
         return;
     }
 
-    function chonHieuUng(nut) {
-        var tenHieuUng = nut.getAttribute('data-hieu-ung');
+    const selectEffect = (button) => {
+        const effectName = button.dataset.effect;
 
-        // Nút đang chọn và ảnh đã mang hiệu ứng này thì không làm gì.
-        if (nut.classList.contains('dang-chon') && anh.classList.contains('hieu-ung-' + tenHieuUng)) {
+        // Avoid reapplying the same active effect.
+        if (button.classList.contains('is-active') && image.classList.contains(`effect-${effectName}`)) {
             return;
         }
 
-        cacNut.forEach(function (n) {
-            n.classList.remove('dang-chon');
-            n.setAttribute('aria-pressed', 'false');
+        buttons.forEach((btn) => {
+            btn.classList.remove('is-active');
+            btn.setAttribute('aria-pressed', 'false');
         });
 
-        nut.classList.add('dang-chon');
-        nut.setAttribute('aria-pressed', 'true');
+        button.classList.add('is-active');
+        button.setAttribute('aria-pressed', 'true');
 
-        // Xóa hiệu ứng cũ rồi thêm hiệu ứng mới để transition chạy mượt.
-        anh.className = 'anh-hieu-ung';
-        void anh.offsetWidth;
-        anh.classList.add('hieu-ung-' + tenHieuUng);
-    }
+        // Replace effect class so CSS transition runs smoothly.
+        image.className = 'effect-image';
+        void image.offsetWidth;
+        image.classList.add(`effect-${effectName}`);
+    };
 
-    cacNut.forEach(function (nut) {
-        nut.addEventListener('click', function () {
-            chonHieuUng(nut);
+    buttons.forEach((button) => {
+        button.addEventListener('click', () => {
+            selectEffect(button);
         });
     });
 
-    // Mặc định chọn nút Gray (grayscale(1)) khi mở trang.
-    chonHieuUng(document.querySelector('.nut[data-hieu-ung="gray"]'));
+    // Default: Gray selected on page load.
+    const defaultButton = document.querySelector('.effect-btn[data-effect="gray"]');
+    if (defaultButton) {
+        selectEffect(defaultButton);
+    }
 })();
