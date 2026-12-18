@@ -1,4 +1,4 @@
-# Bài 20 - Hiệu ứng ảnh với CSS3 Filter & Transform
+# Bài 20 - Phòng thí nghiệm hiệu ứng ảnh với CSS3 &amp; SVG Filter
 
 ## Description (Mô tả)
 
