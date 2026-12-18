@@ -1,48 +1,57 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="vi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bài 21 - Cổng thông tin 4 vùng với CSS Grid Areas</title>
-    <link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hệ thống bài tập Lập trình Web</title>
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <div class="khung-trang">
-        <header class="banner">
-            <img class="banner__logo" src="images/LogoTT.gif" alt="Logo Trung tâm Tin học">
-            <h1 class="banner__tieu-de">Hệ thống bài tập Lập trình Web</h1>
-        </header>
+  <div class="app">
+    <header class="banner">
+      <div class="logo-placeholder" aria-label="Logo">
+        <img src="images/LogoTT.gif" alt="Logo" class="logo-img" width="64" height="64">
+      </div>
+      <h1 class="banner-title">Hệ thống bài tập Lập trình Web</h1>
+    </header>
 
-        <nav class="menu" aria-label="Danh mục bài học">
-            <ul class="menu__danh-sach">
-                <li><a href="#noi-dung">Ngôn ngữ HTML</a></li>
-                <li><a href="#noi-dung">Ngôn ngữ JavaScript</a></li>
-                <li><a href="#noi-dung">Các đối tượng trong JavaScript</a></li>
-                <li><a href="#noi-dung">CSS và bố cục hiện đại</a></li>
-            </ul>
-        </nav>
+    <nav class="sidebar" aria-label="Danh mục bài học">
+      <ul class="menu">
+        <li><a href="#main-content" class="menu-item is-active" aria-current="page">Ngôn ngữ HTML</a></li>
+        <li><a href="#main-content" class="menu-item">Ngôn ngữ JavaScript</a></li>
+        <li><a href="#main-content" class="menu-item">Các đối tượng trong JavaScript</a></li>
+        <li><a href="#main-content" class="menu-item">CSS và bố cục hiện đại</a></li>
+      </ul>
+    </nav>
 
-        <main class="noi-dung" id="noi-dung">
-            <h2 class="noi-dung__tieu-de">Bài tập HTML cơ bản</h2>
+    <main class="main" id="main-content">
+      <h2 class="section-title">Bài tập HTML cơ bản</h2>
 
-            <ul class="loi-tat">
-                <li><a href="#vi-du">Dạo chơi</a></li>
-                <li><a href="#vi-du">Phân tích cấu trúc</a></li>
-                <li><a href="#vi-du">Tìm hiểu thẻ</a></li>
-            </ul>
+      <div class="task-banner" aria-label="Danh sách bài tập">
+        <ul class="task-list">
+          <li><a href="#example" class="task-link">Đảo chuỗi</a></li>
+          <li><a href="#example" class="task-link">Phân tích chuỗi</a></li>
+          <li><a href="#example" class="task-link">Tìm và thay thế</a></li>
+        </ul>
+      </div>
 
-            <p class="noi-dung__mo-ta">Thiết kế trang web có bố cục như sau:</p>
+      <section class="content-card" aria-labelledby="card-heading">
+        <p class="card-desc" id="card-heading">Thiết kế trang web có nội dung như sau:</p>
+        <div class="card-body" id="example">
+          <p class="center-line strong">Trung Tâm Tin học – ĐH KHTN</p>
+          <p class="center-line">Chào mừng các bạn đến với ngôn ngữ HTML</p>
+        </div>
+      </section>
+    </main>
 
-            <div class="vi-du" id="vi-du">
-                <p class="vi-du__ten">Trung Tâm Tin học - ĐH KHTN</p>
-                <p class="vi-du__chao">Chào mừng các bạn đến với HTML</p>
-            </div>
-        </main>
-
-        <aside class="quang-cao" aria-label="Quảng cáo">
-            <img class="quang-cao__anh" src="images/Qcao01.gif" alt="Quảng cáo 1">
-            <img class="quang-cao__anh" src="images/Qcao02.gif" alt="Quảng cáo 2">
-        </aside>
-    </div>
+    <aside class="ads" aria-label="Quảng cáo">
+      <div class="ad-box">
+        <img src="images/Qcao01.gif" alt="Quảng cáo 1" class="ad-img" width="200" height="160">
+      </div>
+      <div class="ad-box">
+        <img src="images/Qcao02.gif" alt="Quảng cáo 2" class="ad-img" width="200" height="160">
+      </div>
+    </aside>
+  </div>
 </body>
 </html>
