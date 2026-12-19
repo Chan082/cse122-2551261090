@@ -29,12 +29,20 @@ body {
 }
 
 .tieu-de {
-    margin: 0 0 28px;
+    margin: 0 0 8px;
     color: var(--chu);
     font-size: 28px;
     line-height: 1.25;
     font-weight: 700;
     letter-spacing: 0.2px;
+    text-align: center;
+}
+
+.mo-ta {
+    margin: 0 0 28px;
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.5;
     text-align: center;
 }
 
@@ -52,7 +60,7 @@ body {
     margin: 0;
     overflow: hidden; /* cắt phần ảnh phóng to khi hover */
     background-color: var(--the);
-    border-radius: var(--bo-goc);
+    border-radius: 12px;
     box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12),
                 0 2px 6px rgba(15, 23, 42, 0.06);
 }
@@ -66,23 +74,19 @@ body {
 }
 
 /* Phóng to ảnh mượt mà khi rê chuột */
-.o-anh:hover img,
-.o-anh:focus-within img {
+.o-anh:hover img {
     transform: scale(1.12);
-}
-
-/* Viền focus cho bàn phím */
-.o-anh:focus {
-    outline: 3px solid var(--nhan);
-    outline-offset: 3px;
 }
 
 /* ---------- Lớp phủ tên địa danh ---------- */
 .lop-phu {
     position: absolute;
-    inset: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
     display: flex;
     align-items: flex-end;
+    min-height: 72px;
     padding: 16px 18px;
     color: #ffffff;
     font-size: 17px;
@@ -90,13 +94,7 @@ body {
     font-weight: 600;
     letter-spacing: 0.2px;
     text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
-    background: linear-gradient(
-        to top,
-        rgba(0, 0, 0, 0.78) 0%,
-        rgba(0, 0, 0, 0.48) 34%,
-        rgba(0, 0, 0, 0.12) 64%,
-        rgba(0, 0, 0, 0) 100%
-    );
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.78), rgba(0, 0, 0, 0));
     pointer-events: none;
 }
 
@@ -109,7 +107,6 @@ body {
 
     .tieu-de {
         font-size: 24px;
-        margin-bottom: 24px;
     }
 }
 
@@ -120,6 +117,9 @@ body {
 
     .tieu-de {
         font-size: 21px;
+    }
+
+    .mo-ta {
         margin-bottom: 20px;
     }
 
