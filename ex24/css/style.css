@@ -1,0 +1,100 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  color: #1e293b;
+  background: #f1f5f9;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 16px;
+}
+
+.pricing {
+  width: 100%;
+  max-width: 980px;
+  padding: 36px 32px 40px;
+  text-align: center;
+  background: linear-gradient(180deg, #eef0ff 0%, #ffffff 100%);
+  border-radius: 20px;
+  box-shadow: 0 8px 30px rgba(30, 41, 59, 0.08);
+}
+
+.pricing h1 { font-size: 28px; font-weight: 800; color: #1e293b; }
+.sub { margin: 8px 0 36px; font-size: 14px; color: #64748b; }
+
+/* Lưới 3 cột */
+.plans {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  align-items: stretch;   /* 3 thẻ cao bằng nhau */
+}
+
+/* Thẻ: flex dọc để nút luôn nằm đáy */
+.plan {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px 22px 22px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  box-shadow: 0 4px 14px rgba(30, 41, 59, 0.07);
+}
+
+.badge {
+  display: inline-block;
+  padding: 3px 12px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .5px;
+  color: #4338ca;
+  background: #e0e7ff;
+  border-radius: 999px;
+}
+
+.plan h2 { margin: 14px 0 6px; font-size: 18px; font-weight: 700; }
+
+.price { margin-bottom: 18px; }
+.price strong { font-size: 34px; font-weight: 800; }
+.price small { margin-left: 3px; font-size: 13px; color: #64748b; }
+
+.features {
+  flex: 1;                /* đẩy nút xuống đáy */
+  list-style: none;
+  margin-bottom: 22px;
+  font-size: 13.5px;
+  line-height: 2;
+  color: #334155;
+}
+
+/* Nút */
+.btn {
+  display: block;
+  width: 100%;
+  padding: 11px 0;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 8px;
+  transition: filter .2s;
+}
+.btn:hover { filter: brightness(.95); }
+.btn-light { color: #1e293b; background: #eef0f6; }
+.btn-primary { color: #fff; background: #4f46e5; }
+
+/* Gói nổi bật */
+.plan.hot {
+  border: 2px solid #4f46e5;
+  transform: translateY(-10px);
+  box-shadow: 0 16px 36px rgba(79, 70, 229, 0.22);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .plans { grid-template-columns: 1fr; }
+  .plan.hot { transform: none; }
+  .pricing { padding: 28px 18px; }
+}
