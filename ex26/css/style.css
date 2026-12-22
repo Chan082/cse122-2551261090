@@ -1,0 +1,54 @@
+:root {
+  --mau-nen-trang: #f8fafc;
+  --mau-vien: #dbe3ea;
+  --mau-focus: #198754;
+  --khoang-cach-nho: 0.75rem;
+}
+
+
+.club-card {
+  max-width: 720px;
+  border: 1px solid var(--mau-vien);
+}
+
+.form-control:focus-visible,
+.radio:focus-visible,
+.check:focus-visible,
+.btn-solid:focus-visible {
+  outline: 2px solid var(--mau-focus);
+  outline-offset: 2px;
+}
+
+.btn-solid.theme-secondary:hover {
+  filter: brightness(0.97);
+}
+
+.btn-solid.theme-success:hover {
+  filter: brightness(0.95);
+}
+
+@media (max-width: 576px) {
+  body.bg-1.py-7 {
+    padding-top: 1rem !important;
+    padding-bottom: 1rem !important;
+  }
+
+  .club-card .card-header {
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+
+  .club-card .card-body {
+    padding: var(--khoang-cach-nho);
+  }
+
+  .text-end .btn-solid {
+    width: 100%;
+    margin-right: 0 !important;
+    margin-bottom: 0.5rem;
+  }
+
+  .text-end .btn-solid:last-child {
+    margin-bottom: 0;
+  }
+}
