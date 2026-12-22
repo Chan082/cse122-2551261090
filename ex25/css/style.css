@@ -1,0 +1,13 @@
+.card-img-top {
+  height: 180px;
+  object-fit: cover;
+}
+body.bg-1 {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
