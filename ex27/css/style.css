@@ -1,0 +1,76 @@
+:root {
+  --chieu-cao-anh: 175px;
+  --mau-nhan: #dc3545;
+  --mau-nhan-hover: #bb2d3b;
+  --mau-vien-the: rgba(15, 23, 42, 0.08);
+  --khoang-bo-dong: 0.75rem;
+}
+
+.card-img-top {
+  height: var(--chieu-cao-anh);
+  object-fit: cover;
+}
+
+.card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px var(--mau-vien-the);
+}
+
+.nut-chi-tiet,
+.nut-dong,
+.btn-close,
+.accordion-header {
+  transition: background-color 0.2s ease, filter 0.2s ease, outline-color 0.2s ease;
+}
+
+.nut-chi-tiet:hover,
+.nut-chi-tiet:focus-visible {
+  background-color: var(--mau-nhan-hover);
+}
+
+.nut-dong:hover,
+.nut-dong:focus-visible {
+  filter: brightness(0.97);
+}
+
+.nut-chi-tiet:focus-visible,
+.nut-dong:focus-visible {
+  outline: 2px solid var(--mau-nhan);
+  outline-offset: 2px;
+}
+
+.btn-close:focus-visible {
+  outline: 2px solid var(--mau-nhan);
+  outline-offset: 2px;
+}
+
+.accordion-header:focus-visible {
+  outline: 2px solid var(--mau-nhan);
+  outline-offset: -2px;
+}
+
+@media (max-width: 576px) {
+  :root {
+    --khoang-bo-dong: 0.5rem;
+  }
+
+  .card-body {
+    gap: var(--khoang-bo-dong);
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --mau-nhan: #f87171;
+    --mau-nhan-hover: #ef4444;
+    --mau-vien-the: rgba(0, 0, 0, 0.35);
+  }
+
+  .accordion-header:focus-visible {
+    outline-color: var(--mau-nhan);
+  }
+}
