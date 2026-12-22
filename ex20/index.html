@@ -1,28 +1,28 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bài 20 - Hiệu ứng ảnh với CSS3 Filter &amp; Transform</title>
+    <title>B&#xE0;i 20 - Hi&#x1EC7;u &#x1EE9;ng &#x1EA3;nh v&#x1EDB;i CSS3 Filter &amp; Transform</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
     <main class="page">
-        <h1 class="sr-only">Bài 20 - Phòng thí nghiệm hiệu ứng ảnh với CSS3 &amp; SVG Filter</h1>
+        <h1 class="sr-only">B&#xE0;i 20 - Ph&#xF2;ng th&#xED; nghi&#x1EC7;m hi&#x1EC7;u &#x1EE9;ng &#x1EA3;nh v&#x1EDB;i CSS3 &amp; SVG Filter</h1>
 
-        <section class="image-frame khung-anh" aria-label="Khung trưng bày hiệu ứng ảnh">
+        <section class="image-frame khung-anh" aria-label="Khung tr&#x1B0;ng b&#xE0;y hi&#x1EC7;u &#x1EE9;ng &#x1EA3;nh">
             <figure class="image-display">
                 <img id="effect-image"
                      class="effect-image effect-gray"
                      src="images/hoahong.gif"
-                     alt="Hoa hồng"
-                     title="Hoa hồng"
+                     alt="Hoa h&#x1ED3;ng"
+                     title="Hoa h&#x1ED3;ng"
                      width="520"
                      height="260">
                 <figcaption class="gold-caption">Special For You</figcaption>
             </figure>
 
-            <div class="button-bar thanh-nut" role="group" aria-label="Chọn hiệu ứng cho ảnh">
+            <div class="button-bar thanh-nut" role="group" aria-label="Ch&#x1ECD;n hi&#x1EC7;u &#x1EE9;ng cho &#x1EA3;nh">
                 <button type="button" class="effect-btn is-active" data-effect="gray" aria-pressed="true">Gray</button>
                 <button type="button" class="effect-btn" data-effect="xray" aria-pressed="false">Xray</button>
                 <button type="button" class="effect-btn" data-effect="invert" aria-pressed="false">Invert</button>
@@ -43,13 +43,13 @@
     <!-- SVG filter for Wave effect -->
     <svg class="svg-filters" width="0" height="0" aria-hidden="true" focusable="false">
         <defs>
-            <filter id="song" x="-15%" y="-25%" width="130%" height="150%">
-                <feTurbulence type="turbulence" baseFrequency="0.012 0.028" numOctaves="1" seed="4" result="noise"></feTurbulence>
-                <feDisplacementMap in="SourceGraphic" in2="noise" scale="16" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
+            <filter id="song" x="-10%" y="-15%" width="120%" height="130%">
+                <feTurbulence type="turbulence" baseFrequency="0.01 0.02" numOctaves="1" seed="4" result="noise"></feTurbulence>
+                <feDisplacementMap in="SourceGraphic" in2="noise" scale="8" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
             </filter>
         </defs>
     </svg>
 
-    <script src="js/script.js"></script>
+    <script src="js/script.js" defer></script>
 </body>
 </html>
