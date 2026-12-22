@@ -1,4 +1,4 @@
-# Bài 24 - Bảng giá khoá học
+# Bài 24: Bảng giá dịch vụ 3 gói chuyên nghiệp (Pricing Table)
 
 ## Description (Mô tả)
 
