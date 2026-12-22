@@ -6,7 +6,7 @@ Trang chủ giới thiệu điểm đến du lịch **CSE.TLU Travel** xây dự
 
 ## Demo (Ảnh chụp giao diện)
 
-![Giao diện Bài 25 - CSE.TLU Travel](preview.jpg)
+![Giao diện Bài 25 - CSE.TLU Travel](preview.jpeg)
 
 ## Structure (Cấu trúc)
 
@@ -19,7 +19,7 @@ ex25/
 │   ├── 1-vinh-ha-long.jpg
 │   ├── 3-thac-ban-gioc.jpg
 │   └── 4-fansipan.jpg
-├── preview.jpg
+├── preview.jpeg
 └── README.md
 ```
 
