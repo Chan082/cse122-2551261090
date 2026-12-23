@@ -1,0 +1,9 @@
+{
+  "name": "cse122-ex28",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bai 28 - Kham pha diem den (Bootstrap 6 Carousel & Tabs)",
+  "scripts": {
+    "start": "npx serve ."
+  }
+}
