@@ -1,0 +1,110 @@
+:root {
+  --mau-nen-trang: #f3f6fb;
+  --mau-chu: #1f2937;
+  --mau-nhan: #0d6efd;
+  --mau-nhan-dam: #0a58ca;
+  --mau-tab-nen: #ffffff;
+  --mau-tab-vien: #dee2e6;
+  --chieu-cao-anh: 360px;
+  --bo-goc: 0.75rem;
+}
+
+body.bg-1 {
+  background-color: var(--mau-nen-trang);
+  color: var(--mau-chu);
+}
+
+.container {
+  max-width: 900px;
+}
+
+#trinh .carousel-item > img {
+  height: var(--chieu-cao-anh);
+  object-fit: cover;
+}
+
+.nav-pills .nav-link {
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.nav-pills .nav-link:hover {
+  color: var(--mau-nhan-dam);
+  background-color: rgba(13, 110, 253, 0.08);
+}
+
+.nav-pills .nav-link:focus-visible,
+.carousel-overlay-controls .btn-icon:focus-visible,
+.carousel-indicators [data-bs-slide-to]:focus-visible {
+  outline: 2px solid var(--mau-nhan);
+  outline-offset: 2px;
+}
+
+.carousel-overlay-controls .btn-icon:hover {
+  filter: brightness(0.96);
+}
+
+.tab-content {
+  background-color: var(--mau-tab-nen);
+  border-color: var(--mau-tab-vien);
+}
+
+@media (max-width: 768px) {
+  :root {
+    --chieu-cao-anh: 260px;
+  }
+
+  #trinh .position-absolute {
+    width: calc(100% - 2rem);
+    padding: 0.75rem 1rem;
+  }
+
+  #trinh .position-absolute h5 {
+    font-size: 1rem;
+  }
+
+  #trinh .position-absolute p {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 576px) {
+  :root {
+    --chieu-cao-anh: 220px;
+  }
+
+  .nav-pills {
+    gap: 0.25rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --mau-nen-trang: #111827;
+    --mau-chu: #e5e7eb;
+    --mau-nhan: #6ea8fe;
+    --mau-nhan-dam: #9ec5fe;
+    --mau-tab-nen: #1f2937;
+    --mau-tab-vien: #374151;
+  }
+
+  body.bg-1 {
+    background-color: var(--mau-nen-trang);
+    color: var(--mau-chu);
+  }
+
+  .tab-content {
+    background-color: var(--mau-tab-nen);
+    color: var(--mau-chu);
+    border-color: var(--mau-tab-vien);
+  }
+
+  .nav-pills .nav-link {
+    color: #d1d5db;
+  }
+
+  .nav-pills .nav-link.active {
+    color: #111827;
+  }
+}
