@@ -1,0 +1,9 @@
+{
+  "name": "cse122-ex29",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bai 29 - Bang ket qua hoc tap (Bootstrap 6 Tables, Badges & Pagination)",
+  "scripts": {
+    "start": "npx serve ."
+  }
+}
