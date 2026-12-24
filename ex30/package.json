@@ -1,0 +1,9 @@
+{
+  "name": "cse122-ex30",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bai 30 - Bang dieu khien quan tri (Bootstrap 6 Admin Dashboard)",
+  "scripts": {
+    "start": "npx serve ."
+  }
+}
